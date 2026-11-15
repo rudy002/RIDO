@@ -36,7 +36,7 @@ connectBackend(isBackendConfigured() ? supabaseBackend : null);
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(FONT_ASSETS);
-  const { scheme, language, isRTL, colors, typography } = useTheme();
+  const { scheme, language, isRTL, colors, typography, sizes } = useTheme();
   // Langue, apparence et données enregistrées : chargées avant d'afficher le premier écran.
   const [preferencesReady, setPreferencesReady] = useState(false);
 
@@ -74,25 +74,36 @@ export default function RootLayout() {
     // Expo SDK 56 est en plein écran (edge-to-edge) : le contrôleur de clavier doit le conserver.
     <KeyboardProvider statusBarTranslucent navigationBarTranslucent>
       {/*
-        Sens de lecture porté par l'interface elle-même : immédiat et sans redémarrage,
+        Sur ordinateur et tablette, l'appli tient dans une colonne centrée de la largeur d'un
+        téléphone (au-delà, cartes et boutons s'étireraient sur tout l'écran). Sur téléphone : rien.
+        Le sens de lecture est porté par cette colonne : immédiat et sans redémarrage,
         contrairement à I18nManager, qu'Expo Go réinitialise à chaque ouverture.
       */}
-      <View style={{ flex: 1, direction: isRTL ? 'rtl' : 'ltr' }}>
-        <ThemeProvider value={navigationTheme(scheme)}>
-          <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-          <Stack
-            screenOptions={{
-              headerShadowVisible: false,
-              headerTitleStyle: { fontFamily: typography.heading.fontFamily },
-              contentStyle: { backgroundColor: colors.background },
-            }}>
-            {/* Les onglets dessinent leur propre haut d'écran. */}
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          </Stack>
-          <PortalHost />
-          <SyncErrorBanner />
-          {__DEV__ ? <DevLanguageSwitcher /> : null}
-        </ThemeProvider>
+      <View style={{ flex: 1, backgroundColor: colors.background }}>
+        <View
+          style={{
+            flex: 1,
+            width: '100%',
+            maxWidth: sizes.contentMaxWidth,
+            alignSelf: 'center',
+            direction: isRTL ? 'rtl' : 'ltr',
+          }}>
+          <ThemeProvider value={navigationTheme(scheme)}>
+            <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+            <Stack
+              screenOptions={{
+                headerShadowVisible: false,
+                headerTitleStyle: { fontFamily: typography.heading.fontFamily },
+                contentStyle: { backgroundColor: colors.background },
+              }}>
+              {/* Les onglets dessinent leur propre haut d'écran. */}
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            </Stack>
+            <PortalHost />
+            <SyncErrorBanner />
+            {__DEV__ ? <DevLanguageSwitcher /> : null}
+          </ThemeProvider>
+        </View>
       </View>
     </KeyboardProvider>
   );

@@ -121,6 +121,7 @@ export const sizes = {
   noteIcon: 22, // icône des encadrés d'aide
   borderStrong: 2, // champs, boutons contour
   borderHairline: 1.5, // séparateurs
+  contentMaxWidth: 560, // largeur de l'appli sur ordinateur et tablette : une colonne centrée
 } as const;
 
 // Styles de composants prêts à l'emploi (à brancher sur ta lib façon shadcn)
