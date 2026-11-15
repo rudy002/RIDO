@@ -903,3 +903,89 @@ describe('notifications', () => {
     );
   });
 });
+
+describe('notifications : robustesse', () => {
+  let eventId;
+  let car;
+
+  before(async () => {
+    for (const name of ['tom', 'uma', 'vic']) await newUser(name);
+    for (const name of ['tom', 'uma', 'vic']) {
+      await as(name, () =>
+        rpc('register_push_token', `ExponentPushToken[${name}-0123456789]`, 'fr')
+      );
+    }
+    eventId = await createEvent('tom', { title: 'Soirée de Tom' });
+    await join('uma', eventId, 'driver', { first: 'Uma', directions: ['outbound', 'return'] });
+    await publish('uma', eventId, 3, {
+      ...outboundLeg,
+      return: { from: T(15, 1, 30), to: T(15, 2) },
+    });
+    await join('vic', eventId, 'passenger', { first: 'Vic', directions: ['outbound', 'return'] });
+  });
+
+  const sentTo = (name) =>
+    q('select kind from public.push_outbox where user_id = $1 order by id', [users[name]]).then(
+      (rows) => rows.map((row) => row.kind)
+    );
+
+  it('une notification qui échoue n’empêche jamais l’action', async () => {
+    await db.exec('alter table public.push_outbox rename to push_outbox_hors_service');
+    try {
+      await as('vic', async () =>
+        rpc('mark_found', eventId, 'outbound', await legOf('Uma', 'outbound'))
+      );
+    } finally {
+      await db.exec('alter table public.push_outbox_hors_service rename to push_outbox');
+    }
+    assert.equal(
+      await count('select count(*) n from public.bookings where event_id = $1', [eventId]),
+      1
+    );
+  });
+
+  it('un trajet retiré par l’organisateur : seulement « événement modifié »', async () => {
+    await as('vic', async () => rpc('mark_found', eventId, 'return', await legOf('Uma', 'return')));
+    const before = (await sentTo('vic')).length;
+    await as('tom', () =>
+      rpc(
+        'update_event',
+        eventId,
+        'wedding',
+        'Soirée de Tom',
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        ['outbound']
+      )
+    );
+    assert.deepEqual((await sentTo('vic')).slice(before), ['event_changed']);
+  });
+
+  it('les textes du serveur sont ceux des fichiers de traduction', async () => {
+    const sql = readFileSync(
+      new URL('../migrations/20261112000000_notifications.sql', import.meta.url),
+      'utf8'
+    );
+    const texts = JSON.parse(sql.match(/v_texts jsonb := '(\{.*?\n {2}\})';/s)[1]);
+    const words = JSON.parse(sql.match(/v_words jsonb := '(\{.*?\n {2}\})';/s)[1]);
+    const asI18n = (text) => text.replace(/\{(\w+)\}/g, '{{$1}}');
+    for (const language of ['fr', 'en', 'he']) {
+      const locale = JSON.parse(
+        readFileSync(new URL(`../../lib/i18n/locales/${language}.json`, import.meta.url), 'utf8')
+      ).notifications.push;
+      for (const [kind, byLanguage] of Object.entries(texts)) {
+        const [title, body] = byLanguage[language];
+        assert.deepEqual(
+          locale[kind],
+          { title: asI18n(title), body: asI18n(body) },
+          `${language} ${kind}`
+        );
+      }
+      for (const [word, byLanguage] of Object.entries(words)) {
+        assert.equal(locale.words[word], asI18n(byLanguage[language]), `${language} ${word}`);
+      }
+      assert.deepEqual(Object.keys(locale).sort(), [...Object.keys(texts), 'words'].sort());
+    }
+  });
+});

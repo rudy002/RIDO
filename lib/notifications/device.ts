@@ -22,6 +22,16 @@ const REMINDER_PREFIX = 'reminder:';
 
 const supported = Platform.OS !== 'web';
 
+/** Prévenus quand l'utilisateur vient d'accepter les notifications (rappels à programmer). */
+const grantedListeners = new Set<() => void>();
+
+export function onNotificationsGranted(listener: () => void): () => void {
+  grantedListeners.add(listener);
+  return () => {
+    grantedListeners.delete(listener);
+  };
+}
+
 if (supported) {
   // Application ouverte : la notification s'affiche quand même, en bandeau.
   Notifications.setNotificationHandler({
@@ -52,16 +62,18 @@ export async function enableNotifications(options: {
   language: string;
   channelName: string;
 }): Promise<boolean> {
-  if (!supported || !Device.isDevice) return false;
+  if (!supported) return false;
   try {
     await ensureChannel(options.channelName);
     let { status } = await Notifications.getPermissionsAsync();
     if (status !== 'granted' && options.ask) {
       ({ status } = await Notifications.requestPermissionsAsync());
+      if (status === 'granted') grantedListeners.forEach((listener) => listener());
     }
     if (status !== 'granted') return false;
-    // Expo Go sur Android ne reçoit pas les notifications du serveur : les rappels suffisent.
-    if (isRunningInExpoGo() && Platform.OS === 'android') return true;
+    // Les rappels marchent partout ; les notifications du serveur demandent un vrai téléphone et
+    // ne passent pas par Expo Go sur Android.
+    if (!Device.isDevice || (isRunningInExpoGo() && Platform.OS === 'android')) return true;
     const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
     if (typeof projectId !== 'string') return true;
     const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
@@ -74,15 +86,24 @@ export async function enableNotifications(options: {
 
 export type ReminderText = (reminder: Reminder) => { title: string; body: string };
 
+/** Une reprogrammation à la fois : une ancienne ne peut pas remettre un rappel retiré depuis. */
+let rescheduling: Promise<boolean> = Promise.resolve(true);
+
 /**
  * Reprogramme les rappels « départ dans une heure » : les anciens sont retirés, les nouveaux
- * ajoutés (horaires modifiés, trajet annulé…). Seulement si les notifications sont autorisées.
+ * ajoutés (horaires modifiés, trajet annulé…). Renvoie `false` si rien n'a pu être programmé
+ * (notifications pas autorisées…), pour réessayer plus tard.
  */
-export async function scheduleReminders(reminders: Reminder[], text: ReminderText): Promise<void> {
-  if (!supported) return;
+export function scheduleReminders(reminders: Reminder[], text: ReminderText): Promise<boolean> {
+  rescheduling = rescheduling.then(() => replaceReminders(reminders, text));
+  return rescheduling;
+}
+
+async function replaceReminders(reminders: Reminder[], text: ReminderText): Promise<boolean> {
+  if (!supported) return false;
   try {
     const { status } = await Notifications.getPermissionsAsync();
-    if (status !== 'granted') return;
+    if (status !== 'granted') return false;
     const scheduled = await Notifications.getAllScheduledNotificationsAsync();
     await Promise.all(
       scheduled
@@ -102,8 +123,10 @@ export async function scheduleReminders(reminders: Reminder[], text: ReminderTex
         },
       });
     }
+    return true;
   } catch {
     // Rappels indisponibles (stockage plein…) : l'appli fonctionne sans.
+    return false;
   }
 }
 

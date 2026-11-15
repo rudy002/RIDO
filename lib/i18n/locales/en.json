@@ -420,6 +420,38 @@
       "title": "Leaving in one hour",
       "driver": "You leave around {{time}} for “{{event}}”. Remember to tell your passengers.",
       "passenger": "{{driver}} leaves around {{time}} for “{{event}}”. Get ready!"
+    },
+    "push": {
+      "booked": {
+        "title": "New booking",
+        "body": "{{name}} booked {{seats}} in your car ({{direction}}) · {{event}}"
+      },
+      "seat_released": {
+        "title": "Seat freed",
+        "body": "{{name}} gave up their seat in your car ({{direction}}) · {{event}}"
+      },
+      "seat_released_by_driver": {
+        "title": "Your seat is no longer booked",
+        "body": "{{name}} freed your seat ({{direction}}) · {{event}}. You are looking again."
+      },
+      "ride_cancelled": {
+        "title": "Ride cancelled",
+        "body": "Your driver is no longer making this trip ({{direction}}) · {{event}}. You are looking again."
+      },
+      "event_changed": {
+        "title": "{{event}} has changed",
+        "body": "The organizer updated the event. Check the time and your ride."
+      },
+      "event_deleted": {
+        "title": "{{event}} is cancelled",
+        "body": "The organizer deleted the event and its carpool."
+      },
+      "words": {
+        "outbound": "outbound",
+        "return": "return",
+        "one_seat": "one seat",
+        "many_seats": "{{n}} seats"
+      }
     }
   }
 }

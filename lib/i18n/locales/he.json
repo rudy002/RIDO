@@ -460,6 +460,38 @@
       "title": "יוצאים בעוד שעה",
       "driver": "יוצאים בסביבות {{time}} ל„{{event}}”. כדאי לעדכן את הנוסעים.",
       "passenger": "{{driver}} יוצא/ת בסביבות {{time}} ל„{{event}}”. להתכונן!"
+    },
+    "push": {
+      "booked": {
+        "title": "הזמנה חדשה",
+        "body": "{{name}} הזמין/ה {{seats}} ברכב שלך ({{direction}}) · {{event}}"
+      },
+      "seat_released": {
+        "title": "מקום התפנה",
+        "body": "{{name}} ויתר/ה על המקום ברכב שלך ({{direction}}) · {{event}}"
+      },
+      "seat_released_by_driver": {
+        "title": "המקום שלך כבר לא שמור",
+        "body": "{{name}} פינה/תה את המקום שלך ({{direction}}) · {{event}}. חוזרים לחפש."
+      },
+      "ride_cancelled": {
+        "title": "הנסיעה בוטלה",
+        "body": "הנהג/ת כבר לא נוסע/ת ({{direction}}) · {{event}}. חוזרים לחפש."
+      },
+      "event_changed": {
+        "title": "{{event}} השתנה",
+        "body": "המארגן/ת עדכן/ה את האירוע. כדאי לבדוק את השעה והנסיעה."
+      },
+      "event_deleted": {
+        "title": "{{event}} בוטל",
+        "body": "המארגן/ת מחק/ה את האירוע ואת הסעות השיתוף."
+      },
+      "words": {
+        "outbound": "הלוך",
+        "return": "חזור",
+        "one_seat": "מקום אחד",
+        "many_seats": "{{n}} מקומות"
+      }
     }
   }
 }

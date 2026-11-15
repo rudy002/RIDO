@@ -39,7 +39,6 @@ export default function RootLayout() {
   const { scheme, language, isRTL, colors, typography } = useTheme();
   // Langue, apparence et données enregistrées : chargées avant d'afficher le premier écran.
   const [preferencesReady, setPreferencesReady] = useState(false);
-  useNotifications();
 
   useEffect(() => {
     void Promise.all([
@@ -61,6 +60,9 @@ export default function RootLayout() {
   }, [language]);
 
   const ready = (fontsLoaded || Boolean(fontError)) && preferencesReady;
+  // Notifications : enregistrement, rappels, et ouverture de l'écran d'une notification touchée
+  // (seulement une fois la navigation affichée).
+  useNotifications(ready);
 
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync();

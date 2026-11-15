@@ -430,6 +430,38 @@
       "title": "Départ dans une heure",
       "driver": "Tu pars vers {{time}} pour « {{event}} ». Pense à prévenir tes passagers.",
       "passenger": "{{driver}} part vers {{time}} pour « {{event}} ». Sois prêt·e !"
+    },
+    "push": {
+      "booked": {
+        "title": "Nouvelle réservation",
+        "body": "{{name}} a réservé {{seats}} dans ta voiture ({{direction}}) · {{event}}"
+      },
+      "seat_released": {
+        "title": "Place libérée",
+        "body": "{{name}} a libéré sa place dans ta voiture ({{direction}}) · {{event}}"
+      },
+      "seat_released_by_driver": {
+        "title": "Ta place n’est plus réservée",
+        "body": "{{name}} a libéré ta place ({{direction}}) · {{event}}. Tu cherches à nouveau."
+      },
+      "ride_cancelled": {
+        "title": "Trajet annulé",
+        "body": "Ton conducteur ne fait plus ce trajet ({{direction}}) · {{event}}. Tu cherches à nouveau."
+      },
+      "event_changed": {
+        "title": "{{event}} a changé",
+        "body": "L’organisateur a modifié l’événement. Vérifie l’heure et ton trajet."
+      },
+      "event_deleted": {
+        "title": "{{event}} est annulé",
+        "body": "L’organisateur a supprimé l’événement et son covoiturage."
+      },
+      "words": {
+        "outbound": "aller",
+        "return": "retour",
+        "one_seat": "une place",
+        "many_seats": "{{n}} places"
+      }
     }
   }
 }

@@ -339,22 +339,9 @@ begin
 end
 $$;
 
--- Le téléphone ne veut plus de notifications (permission retirée).
-create function public.unregister_push_token(p_token text)
-returns void
-language plpgsql
-security definer
-set search_path = public
-as $$
-declare
-  v_uid uuid := public.require_user();
-begin
-  delete from public.push_tokens where token = p_token and user_id = v_uid;
-end
-$$;
-
 -- Texte d'une notification, dans la langue du téléphone. Paramètres : name, event, direction
--- (outbound / return), seats.
+-- (outbound / return), seats. Copie exacte de `notifications.push` dans lib/i18n/locales/*.json
+-- (les traductions font foi) : un test vérifie que les deux restent identiques.
 create function public.push_text(p_kind text, p_language text, p_params jsonb)
 returns table (title text, body text)
 language plpgsql
@@ -398,8 +385,8 @@ declare
   v_words jsonb := '{
     "outbound": {"fr": "aller", "en": "outbound", "he": "הלוך"},
     "return": {"fr": "retour", "en": "return", "he": "חזור"},
-    "seat_one": {"fr": "une place", "en": "one seat", "he": "מקום אחד"},
-    "seat_many": {"fr": "{n} places", "en": "{n} seats", "he": "{n} מקומות"}
+    "one_seat": {"fr": "une place", "en": "one seat", "he": "מקום אחד"},
+    "many_seats": {"fr": "{n} places", "en": "{n} seats", "he": "{n} מקומות"}
   }';
   v_pair jsonb := v_texts -> p_kind -> v_lang;
   v_seats int := coalesce((p_params ->> 'seats')::int, 1);
@@ -413,8 +400,8 @@ begin
     'name', coalesce(p_params ->> 'name', ''),
     'event', coalesce(p_params ->> 'event', ''),
     'direction', coalesce(v_words -> (p_params ->> 'direction') ->> v_lang, ''),
-    'seats', case when v_seats = 1 then v_words -> 'seat_one' ->> v_lang
-                  else replace(v_words -> 'seat_many' ->> v_lang, '{n}', v_seats::text) end
+    'seats', case when v_seats = 1 then v_words -> 'one_seat' ->> v_lang
+                  else replace(v_words -> 'many_seats' ->> v_lang, '{n}', v_seats::text) end
   );
   title := v_pair ->> 0;
   body := v_pair ->> 1;
@@ -444,6 +431,9 @@ begin
   if p_user is null or p_user is not distinct from auth.uid() then
     return;
   end if;
+  -- Une notification est un plus : son échec (texte, envoi…) ne doit jamais annuler l'action
+  -- (réserver, modifier l'événement…). D'où ce bloc protégé.
+  begin
   for t in select token, language from public.push_tokens where user_id = p_user order by updated_at desc loop
     select * into m from public.push_text(p_kind, t.language, p_params);
     -- Le journal garde le texte du téléphone utilisé le plus récemment.
@@ -466,6 +456,10 @@ begin
     execute 'select net.http_post(url := $1, body := $2)'
       using 'https://exp.host/--/api/v2/push/send', v_messages;
   end if;
+  exception
+    when others then
+      raise warning 'notification % non envoyée : %', p_kind, sqlerrm;
+  end;
 end
 $$;
 
@@ -529,6 +523,12 @@ begin
   v_url := '/e/' || v_event.id || '/rides';
 
   if v_driver.user_id is null then
+    -- Trajet retiré par l'organisateur (modification de l'événement) : les inscrits reçoivent
+    -- déjà « événement modifié », et le conducteur n'y est pour rien.
+    if not ((select direction from public.passenger_legs where id = old.passenger_leg_id)
+            = any (v_event.directions)) then
+      return null;
+    end if;
     perform public.notify_user(v_passenger, 'ride_cancelled',
       jsonb_build_object('event', v_event.title,
                          'direction', (select direction from public.passenger_legs where id = old.passenger_leg_id)),
@@ -594,11 +594,9 @@ create trigger events_notify_update after update on public.events
 create trigger events_notify_delete before delete on public.events
   for each row execute function public.on_event_deleted();
 
--- Droits : seules les deux fonctions du téléphone sont appelables ; le reste ne sert qu'à la base.
+-- Droits : seule la fonction du téléphone est appelable ; le reste ne sert qu'à la base.
 revoke all on function public.register_push_token(text, text) from public, anon;
 grant execute on function public.register_push_token(text, text) to authenticated;
-revoke all on function public.unregister_push_token(text) from public, anon;
-grant execute on function public.unregister_push_token(text) to authenticated;
 revoke all on function public.push_text(text, text, jsonb) from public, anon, authenticated;
 revoke all on function public.notify_user(uuid, text, jsonb, text) from public, anon, authenticated;
 revoke all on function public.on_booking_inserted() from public, anon, authenticated;
