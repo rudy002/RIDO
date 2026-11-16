@@ -39,3 +39,6 @@ yarn-error.*
 
 expo-env.d.ts
 # @end expo-cli
+# Firebase Android : gardé sur la machine ; sur les serveurs de fabrication d'Expo, fourni par la
+# variable secrète GOOGLE_SERVICES_JSON (eas env), voir app.config.js.
+google-services.json
