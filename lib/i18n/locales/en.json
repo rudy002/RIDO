@@ -15,11 +15,12 @@
     "offline": "No internet connection: nothing was saved. Try again once you're back online.",
     "full": "There aren't enough free seats left in this car.",
     "gone": "This event or ride changed in the meantime. The screen has been updated.",
+    "limit": "You've made a lot of requests today. Try again tomorrow, or contact us if you really need to.",
     "unknown": "That didn't work. Try again in a moment."
   },
   "notFound": {
     "title": "Page not found",
-    "message": "This screen doesn’t exist.",
+    "message": "This link doesn't lead anywhere: it may have been copied incorrectly. If you received an invitation, open it again from the message.",
     "back": "Back to home"
   },
   "event": {

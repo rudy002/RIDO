@@ -15,11 +15,12 @@
     "offline": "Pas de connexion à Internet : rien n'a été enregistré. Réessaie quand tu as du réseau.",
     "full": "Il n'y a plus assez de places libres dans cette voiture.",
     "gone": "Cet événement ou ce trajet a changé entre-temps. L'écran a été mis à jour.",
+    "limit": "Tu as fait beaucoup de demandes aujourd'hui. Réessaie demain, ou écris-nous si tu en as vraiment besoin.",
     "unknown": "Ça n'a pas marché. Réessaie dans un instant."
   },
   "notFound": {
     "title": "Page introuvable",
-    "message": "Cet écran n’existe pas.",
+    "message": "Ce lien ne mène nulle part : il a peut-être été mal copié. Si on t'a envoyé une invitation, rouvre-la depuis le message reçu.",
     "back": "Retour à l’accueil"
   },
   "event": {

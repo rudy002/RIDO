@@ -5,9 +5,10 @@ import { isAuthRetryableFetchError } from '@supabase/supabase-js';
  * - `offline` : pas de connexion ;
  * - `full` : plus assez de places dans la voiture ;
  * - `gone` : l'événement ou le trajet n'existe plus (supprimé, modifié entre-temps) ;
+ * - `limit` : trop de demandes en peu de temps (limites anti-abus du serveur) ;
  * - `unknown` : autre refus du serveur.
  */
-export type BackendErrorKind = 'offline' | 'full' | 'gone' | 'unknown';
+export type BackendErrorKind = 'offline' | 'full' | 'gone' | 'limit' | 'unknown';
 
 export class BackendError extends Error {
   constructor(
@@ -31,6 +32,7 @@ function messageOf(error: unknown): string {
 const FULL = /not enough free seats|car is full/i;
 const GONE =
   /event not found|ride not found|no such trip|not a (driver|passenger)|direction not offered/i;
+const LIMIT = /too many (events|registrations|devices)/i;
 const OFFLINE = /network request failed|failed to fetch|fetch failed|load failed|networkerror/i;
 
 export function toBackendError(error: unknown): BackendError {
@@ -38,6 +40,7 @@ export function toBackendError(error: unknown): BackendError {
   const message = messageOf(error);
   if (FULL.test(message)) return new BackendError('full', message);
   if (GONE.test(message)) return new BackendError('gone', message);
+  if (LIMIT.test(message)) return new BackendError('limit', message);
   if (isAuthRetryableFetchError(error) || OFFLINE.test(message)) {
     return new BackendError('offline', message);
   }

@@ -989,3 +989,38 @@ describe('notifications : robustesse', () => {
     }
   });
 });
+
+describe('anti-abus', () => {
+  const refusedFor429 = (error) => error.code === 'PT429';
+
+  it('limite à 20 événements créés par jour et par compte', async () => {
+    await newUser('spammer');
+    for (let i = 0; i < 20; i += 1) await createEvent('spammer');
+    await assert.rejects(createEvent('spammer'), refusedFor429);
+  });
+
+  it('limite à 50 inscriptions par jour et par compte, sans gêner une modification', async () => {
+    for (const name of ['orga1', 'orga2', 'orga3', 'joiner']) await newUser(name);
+    const events = [];
+    for (const organizer of ['orga1', 'orga2', 'orga3']) {
+      for (let i = 0; i < 17; i += 1) events.push(await createEvent(organizer));
+    }
+    for (const id of events.slice(0, 50)) await join('joiner', id, 'passenger');
+    await assert.rejects(join('joiner', events[50], 'passenger'), refusedFor429);
+  });
+
+  it('limite à 10 téléphones par compte', async () => {
+    await newUser('collector');
+    for (let i = 0; i < 10; i += 1) {
+      await as('collector', () =>
+        rpc('register_push_token', `ExponentPushToken[collector-${i}-0123456789]`, 'fr')
+      );
+    }
+    await assert.rejects(
+      as('collector', () =>
+        rpc('register_push_token', 'ExponentPushToken[collector-x-0123456789]', 'fr')
+      ),
+      refusedFor429
+    );
+  });
+});

@@ -1,23 +1,24 @@
-import { Link, Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { useTheme } from '@/lib/design/use-theme';
+import { Button } from '@/components/ui/Button';
+import { Screen } from '@/components/ui/Screen';
 
+/** Adresse qui ne mène à aucun écran (lien mal copié, ancienne adresse) : retour à l'accueil. */
 export default function NotFoundScreen() {
   const { t } = useTranslation();
-  const { spacing, sizes } = useTheme();
+  const router = useRouter();
 
   return (
     <>
-      <Stack.Screen options={{ title: t('notFound.title') }} />
-      <View style={{ flex: 1, padding: spacing.screen, gap: spacing.lg }}>
-        <AppText>{t('notFound.message')}</AppText>
-        <Link href="/" style={{ minHeight: sizes.touchMin }}>
-          <AppText variant="label">{t('notFound.back')}</AppText>
-        </Link>
-      </View>
+      <Stack.Screen options={{ headerShown: false, title: t('notFound.title') }} />
+      <Screen footer={<Button label={t('notFound.back')} onPress={() => router.replace('/')} />}>
+        <AppText variant="title" accessibilityRole="header">
+          {t('notFound.title')}
+        </AppText>
+        <AppText color="textMuted">{t('notFound.message')}</AppText>
+      </Screen>
     </>
   );
 }

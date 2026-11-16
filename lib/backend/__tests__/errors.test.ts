@@ -11,6 +11,8 @@ describe('raison d’un refus du serveur', () => {
     [{ message: 'ride not found', code: 'P0002' }, 'gone'],
     [{ message: 'not a passenger of this event', code: 'P0001' }, 'gone'],
     [{ message: 'direction not offered by this event', code: 'P0001' }, 'gone'],
+    [{ message: 'too many events today', code: 'PT429' }, 'limit'],
+    [{ message: 'too many registrations today', code: 'PT429' }, 'limit'],
     [new TypeError('Network request failed'), 'offline'], // Android / iOS
     [new TypeError('Failed to fetch'), 'offline'], // Chrome
     [new TypeError('Load failed'), 'offline'], // Safari
