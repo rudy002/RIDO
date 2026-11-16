@@ -1009,6 +1009,27 @@ describe('anti-abus', () => {
     await assert.rejects(join('joiner', events[50], 'passenger'), refusedFor429);
   });
 
+  it('créer puis supprimer en boucle ne rend pas de quota', async () => {
+    await newUser('looper');
+    for (let i = 0; i < 20; i += 1) {
+      const id = await createEvent('looper');
+      await as('looper', () => rpc('delete_event', id));
+    }
+    await assert.rejects(createEvent('looper'), refusedFor429);
+  });
+
+  it('modifier son inscription ne consomme pas de quota', async () => {
+    await newUser('editor');
+    const id = await createEvent('orga1');
+    for (let i = 0; i < 60; i += 1) {
+      await join('editor', id, 'passenger', { party: (i % 3) + 1 });
+    }
+    assert.equal(
+      await count('select count(*) n from public.participants where event_id = $1', [id]),
+      1
+    );
+  });
+
   it('limite à 10 téléphones par compte', async () => {
     await newUser('collector');
     for (let i = 0; i < 10; i += 1) {
