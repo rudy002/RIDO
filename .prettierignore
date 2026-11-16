@@ -4,3 +4,6 @@ dist
 package-lock.json
 .claude
 skills-lock.json
+
+# Fourni tel quel par Firebase.
+google-services.json
