@@ -454,5 +454,114 @@
         "many_seats": "{{n}} seats"
       }
     }
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "contact": "Any question? Write to us: {{email}}",
+    "links": {
+      "terms": "Terms of use",
+      "privacy": "Privacy",
+      "deleteAccount": "Delete my account",
+      "note": "By continuing, you accept Rido's terms of use and privacy policy."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "intro": "Rido helps organize carpooling for an event. This page explains what information we use, why, and who can see it. In short: only what is needed to connect you, nothing more, and never any advertising or resale.",
+      "sections": {
+        "1": {
+          "title": "Who is responsible",
+          "body": "Rido is published by {{owner}}, as an individual. Contact: {{email}}."
+        },
+        "2": {
+          "title": "What we use",
+          "body": "When you join a carpool: your first name, last name, phone number, departure area (city or neighborhood, or the text you type), your role (driver or passenger), the trips you choose, the number of people and, for a driver, their times and seats. When you create an event: its name, place and dates. If you fill it in: your profile (car, usual seats, preferences). Technically: an anonymous identifier created for your device and, if you accept notifications, your phone's notification identifier and its language. We do not collect your GPS location, contacts or photos."
+        },
+        "3": {
+          "title": "Why",
+          "body": "Only to run Rido: show the event's drivers and passengers, let you call or message each other, book seats without exceeding the car's capacity, and notify you (booking, cancellation, event changed, reminder before departure)."
+        },
+        "4": {
+          "title": "Who sees what",
+          "body": "People registered for the same event see your first name, last name, phone number, departure area and trips, so they can organize with you. The organizer sees the people registered for their event. Someone who only has the link sees the invitation: the event's name, date and place, the number of people and seats, and departure cities, but no names or numbers. Nobody else can access your information."
+        },
+        "5": {
+          "title": "Our providers",
+          "body": "Rido relies on Supabase (database and data hosting), Expo (website hosting and sending notifications) and Google Firebase (delivering notifications on Android). They process data on our behalf only. Their servers may be located outside your country."
+        },
+        "6": {
+          "title": "How long",
+          "body": "Your information stays as long as the event exists or until you delete your account. The organizer can delete their event at any time, which erases everything linked to it. Sent notifications are kept for 7 days and the anti-abuse log for 2 days, to understand a problem."
+        },
+        "7": {
+          "title": "Your rights",
+          "body": "You can edit your registration and profile at any time in the app. To erase everything, go to Profile then \"Sign out\": your account and everything linked to it are deleted immediately and permanently. For any other request (access, correction, question), write to {{email}}. You can also contact the data protection authority of your country."
+        },
+        "8": {
+          "title": "Cookies",
+          "body": "Rido uses no advertising or tracking cookies. The app and the website only keep on your device what is needed to recognize you from one visit to the next (your anonymous account) and a copy of your trips so they open quickly."
+        },
+        "9": {
+          "title": "Children",
+          "body": "Rido is intended for people aged 16 and over. Younger users must use it with a parent's consent."
+        },
+        "10": {
+          "title": "Changes",
+          "body": "If this policy changes, the date at the top of the page is updated, and we tell you in the app about any important change."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms of use",
+      "intro": "These terms apply to the use of Rido, in the app and on the website. By using Rido, you accept them.",
+      "sections": {
+        "1": {
+          "title": "The service",
+          "body": "Rido is a free service that connects people going to the same event: those with room in their car and those looking for a ride. Rido is published by {{owner}}."
+        },
+        "2": {
+          "title": "Rido is not a transport company",
+          "body": "Rides are arranged directly between participants, under their own responsibility. Rido does not check drivers, their license, their insurance or the condition of vehicles, and plays no part during the ride. Every driver must hold a valid license and insurance that covers carrying passengers. Rido handles no payments: any sharing of costs is settled between you, without profit."
+        },
+        "3": {
+          "title": "Your commitments",
+          "body": "Give accurate information; use other participants' numbers only to organize the ride; do not use Rido for commercial purposes, to send spam or to harass anyone; respect the agreed times and warn others if you cannot make it; follow the rules of the road."
+        },
+        "4": {
+          "title": "Your account",
+          "body": "No sign-up needed: an anonymous account is created for your device. You can erase everything at any time from Profile then \"Sign out\". We may remove an event or a registration that does not follow these terms."
+        },
+        "5": {
+          "title": "Availability",
+          "body": "Rido is provided as is. We do our best to keep it working, but cannot guarantee it will always be available or error-free. Limits exist to prevent abuse (for example a maximum number of events created per day)."
+        },
+        "6": {
+          "title": "Liability",
+          "body": "To the extent permitted by law, Rido is not liable for how rides go, delays, cancellations, accidents or disputes between participants."
+        },
+        "7": {
+          "title": "Changes and contact",
+          "body": "These terms may change; the date at the top of the page shows the latest version. For any question: {{email}}."
+        }
+      }
+    },
+    "deleteAccount": {
+      "title": "Delete my account",
+      "intro": "Your Rido account is anonymous and tied to your device. You can erase it, with everything linked to it, at any time.",
+      "sections": {
+        "1": {
+          "title": "From the app or the website",
+          "body": "Open Rido on the device you used, go to Profile, tap \"Sign out\" and confirm. Your account, profile, registrations, car and the events you organize are deleted immediately and permanently. Passengers who had a seat with you are notified and start looking again."
+        },
+        "2": {
+          "title": "Without access to your device",
+          "body": "Write to {{email}} with your phone number and, if possible, the names of the events concerned. We delete the matching registrations within 30 days and confirm the deletion."
+        },
+        "3": {
+          "title": "What is kept",
+          "body": "Nothing personal. Only the notification log (7 days) and the anti-abuse log (2 days) erase themselves at the end of that time."
+        }
+      },
+      "action": "Erase my account on this device"
+    }
   }
 }

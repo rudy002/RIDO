@@ -14,6 +14,7 @@ async function renderProfile(profile = DEMO.profile) {
     onEditProfile: jest.fn(),
     onEditCar: jest.fn(),
     onHelp: jest.fn(),
+    onOpenLegal: jest.fn(),
     onSignOut: jest.fn(),
   };
   await render(<Profile profile={profile} appearance="system" {...handlers} />);

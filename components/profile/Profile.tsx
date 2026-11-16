@@ -29,6 +29,8 @@ type ProfileProps = {
   onEditProfile: () => void;
   onEditCar: (field: CarField) => void;
   onHelp: () => void;
+  /** Pages légales : conditions d'utilisation et confidentialité. */
+  onOpenLegal: (page: 'terms' | 'privacy') => void;
   onSignOut: () => void;
 };
 
@@ -44,6 +46,7 @@ export function Profile({
   onEditProfile,
   onEditCar,
   onHelp,
+  onOpenLegal,
   onSignOut,
 }: ProfileProps) {
   const { t } = useTranslation();
@@ -142,6 +145,16 @@ export function Profile({
           onPress={() => setSheet('language')}
         />
         <SettingsRow variant="value" label={t('profile.app.help')} onPress={onHelp} />
+        <SettingsRow
+          variant="value"
+          label={t('legal.links.terms')}
+          onPress={() => onOpenLegal('terms')}
+        />
+        <SettingsRow
+          variant="value"
+          label={t('legal.links.privacy')}
+          onPress={() => onOpenLegal('privacy')}
+        />
       </SettingsGroup>
 
       {profile ? (

@@ -3,6 +3,7 @@ import { Stack, useRouter } from 'expo-router';
 import { CreateEventForm } from '@/components/event/CreateEventForm';
 import { createEvent } from '@/lib/data/commands';
 import { useSingleFlight } from '@/lib/data/hooks';
+import { LEGAL_PAGES } from '@/lib/legal/config';
 import { deviceCountry } from '@/lib/phone/phone';
 import { defaultEventCountry } from '@/lib/places/places';
 import { askForNotifications } from '@/lib/notifications/use-notifications';
@@ -19,6 +20,7 @@ export default function NewEventRoute() {
       <Stack.Screen options={{ headerShown: false, presentation: 'modal' }} />
       <CreateEventForm
         onClose={close}
+        onOpenLegal={(page) => router.push(LEGAL_PAGES[page])}
         onCreate={(draft) =>
           void once(async () => {
             const eventId = await createEvent(draft, defaultEventCountry(deviceCountry()));

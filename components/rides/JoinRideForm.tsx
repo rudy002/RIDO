@@ -13,6 +13,7 @@ import { StepHeader } from '@/components/ui/StepHeader';
 import { Stepper } from '@/components/ui/Stepper';
 import { TextField } from '@/components/ui/TextField';
 import { ToggleButton } from '@/components/ui/ToggleButton';
+import { LegalLinks } from '@/components/legal/LegalLinks';
 import { useTheme } from '@/lib/design/use-theme';
 import { formatShortTime, formatTimeWindow } from '@/lib/i18n/format';
 import {
@@ -34,6 +35,8 @@ import {
 import { ZoneField, type ZoneInput } from './ZoneField';
 
 type JoinRideFormProps = {
+  /** Ouvre une page légale (rappel des conditions en bas du formulaire). */
+  onOpenLegal?: (page: 'terms' | 'privacy') => void;
   outboundWindow: TimeWindow;
   returnAround: Date;
   activeZones: ZoneActivity[];
@@ -51,6 +54,7 @@ const TRIPS_LABEL_ID = 'join-trips-label';
 
 /** Écran I2 : rôle (conducteur / passager), trajets, zone de départ et contact. */
 export function JoinRideForm({
+  onOpenLegal,
   outboundWindow,
   returnAround,
   activeZones,
@@ -237,6 +241,8 @@ export function JoinRideForm({
         value={phone}
         onChange={setPhone}
       />
+
+      {onOpenLegal ? <LegalLinks onOpen={onOpenLegal} /> : null}
     </Screen>
   );
 }

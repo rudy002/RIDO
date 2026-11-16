@@ -464,5 +464,114 @@
         "many_seats": "{{n}} places"
       }
     }
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {{date}}",
+    "contact": "Une question ? Écris-nous : {{email}}",
+    "links": {
+      "terms": "Conditions d'utilisation",
+      "privacy": "Confidentialité",
+      "deleteAccount": "Supprimer mon compte",
+      "note": "En continuant, tu acceptes les conditions d'utilisation et la politique de confidentialité de Rido."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "intro": "Rido sert à organiser le covoiturage d'un événement. Cette page explique quelles informations nous utilisons, pourquoi, et qui peut les voir. En bref : le strict nécessaire pour te mettre en relation avec les autres invités, rien de plus, et jamais de publicité ni de revente.",
+      "sections": {
+        "1": {
+          "title": "Qui est responsable",
+          "body": "Rido est édité par {{owner}}, à titre personnel. Contact : {{email}}."
+        },
+        "2": {
+          "title": "Ce que nous utilisons",
+          "body": "Quand tu t'inscris à un covoiturage : ton prénom, ton nom, ton numéro de téléphone, ta zone de départ (ville ou quartier, ou le texte que tu écris), ton rôle (conducteur ou passager), les trajets choisis, le nombre de personnes et, pour un conducteur, ses horaires et ses places. Quand tu crées un événement : son nom, son lieu, ses dates. Si tu le remplis : ton profil (voiture, nombre de places habituel, préférences). Techniquement : un identifiant anonyme créé pour ton appareil, et, si tu acceptes les notifications, l'identifiant de notifications de ton téléphone et sa langue. Nous ne collectons ni ta position GPS, ni tes contacts, ni tes photos."
+        },
+        "3": {
+          "title": "Pourquoi",
+          "body": "Uniquement pour faire fonctionner Rido : afficher les conducteurs et les passagers de l'événement, permettre de s'appeler ou de s'écrire, réserver des places sans dépasser celles de la voiture, et te prévenir (réservation, annulation, événement modifié, rappel avant le départ)."
+        },
+        "4": {
+          "title": "Qui voit quoi",
+          "body": "Les personnes inscrites au même événement voient ton prénom, ton nom, ton numéro, ta zone de départ et tes trajets, pour pouvoir s'organiser avec toi. L'organisateur voit les inscrits de son événement. Quelqu'un qui a seulement le lien voit l'invitation : nom, date et lieu de l'événement, nombre d'inscrits et de places, villes de départ, mais aucun nom ni numéro. Personne d'autre n'a accès à tes informations."
+        },
+        "5": {
+          "title": "Nos prestataires",
+          "body": "Rido s'appuie sur : Supabase (base de données et hébergement des informations), Expo (hébergement du site et envoi des notifications) et Google Firebase (livraison des notifications sur Android). Ils traitent les données pour notre compte uniquement. Leurs serveurs peuvent se trouver hors de ton pays."
+        },
+        "6": {
+          "title": "Combien de temps",
+          "body": "Tes informations restent tant que l'événement existe ou jusqu'à ce que tu effaces ton compte. L'organisateur peut supprimer son événement à tout moment : tout ce qui s'y rattache est alors effacé. Les notifications envoyées sont gardées 7 jours et le registre anti-abus 2 jours, pour comprendre un problème."
+        },
+        "7": {
+          "title": "Tes droits",
+          "body": "Tu peux modifier ton inscription et ton profil à tout moment dans l'appli. Pour tout effacer, va dans Profil puis « Se déconnecter » : ton compte et tout ce qui s'y rattache sont supprimés immédiatement et définitivement. Pour toute autre demande (accès, correction, question), écris-nous à {{email}}. Tu peux aussi t'adresser à l'autorité de protection des données de ton pays."
+        },
+        "8": {
+          "title": "Cookies",
+          "body": "Rido n'utilise aucun cookie publicitaire ni de suivi. L'appli et le site gardent seulement, sur ton appareil, ce qui permet de te reconnaître d'une visite à l'autre (ton compte anonyme) et une copie de tes trajets pour s'ouvrir rapidement."
+        },
+        "9": {
+          "title": "Enfants",
+          "body": "Rido s'adresse aux personnes de 16 ans et plus. Un plus jeune doit l'utiliser avec l'accord d'un parent."
+        },
+        "10": {
+          "title": "Changements",
+          "body": "Si cette politique change, la date en haut de la page est mise à jour, et nous te prévenons dans l'appli en cas de changement important."
+        }
+      }
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "intro": "Ces conditions s'appliquent à l'utilisation de Rido, sur l'appli et sur le site. En utilisant Rido, tu les acceptes.",
+      "sections": {
+        "1": {
+          "title": "Le service",
+          "body": "Rido est un service gratuit qui met en relation des personnes qui vont au même événement : celles qui ont de la place dans leur voiture et celles qui cherchent un trajet. Rido est édité par {{owner}}."
+        },
+        "2": {
+          "title": "Rido n'est pas un transporteur",
+          "body": "Les trajets sont organisés directement entre participants, sous leur propre responsabilité. Rido ne vérifie ni les conducteurs, ni leur permis, ni leur assurance, ni l'état des véhicules, et n'intervient pas pendant le trajet. Chaque conducteur doit avoir un permis valable et une assurance qui couvre le transport de passagers. Rido ne gère aucun paiement : un éventuel partage des frais se règle entre vous, sans but lucratif."
+        },
+        "3": {
+          "title": "Tes engagements",
+          "body": "Donner des informations exactes ; utiliser les numéros des autres participants seulement pour organiser le trajet ; ne pas utiliser Rido à des fins commerciales, pour envoyer du spam ou pour harceler quelqu'un ; respecter les horaires et prévenir en cas d'empêchement ; respecter les règles de la route."
+        },
+        "4": {
+          "title": "Ton compte",
+          "body": "Pas besoin de créer de compte : un compte anonyme est créé pour ton appareil. Tu peux tout effacer à tout moment depuis Profil puis « Se déconnecter ». Nous pouvons supprimer un événement ou une inscription qui ne respecte pas ces conditions."
+        },
+        "5": {
+          "title": "Disponibilité",
+          "body": "Rido est fourni tel quel. Nous faisons de notre mieux pour qu'il fonctionne, sans pouvoir garantir qu'il soit toujours disponible ni sans erreur. Des limites existent pour éviter les abus (par exemple un nombre maximal d'événements créés par jour)."
+        },
+        "6": {
+          "title": "Responsabilité",
+          "body": "Dans les limites permises par la loi, Rido n'est pas responsable du déroulement des trajets, des retards, des annulations, des accidents ou des litiges entre participants."
+        },
+        "7": {
+          "title": "Changements et contact",
+          "body": "Ces conditions peuvent évoluer ; la date en haut de la page indique la dernière version. Pour toute question : {{email}}."
+        }
+      }
+    },
+    "deleteAccount": {
+      "title": "Supprimer mon compte",
+      "intro": "Ton compte Rido est anonyme et lié à ton appareil. Tu peux l'effacer, avec tout ce qui s'y rattache, à tout moment.",
+      "sections": {
+        "1": {
+          "title": "Depuis l'appli ou le site",
+          "body": "Ouvre Rido sur l'appareil que tu as utilisé, va dans Profil puis touche « Se déconnecter » et confirme. Ton compte, ton profil, tes inscriptions, ta voiture et les événements que tu organises sont effacés immédiatement et définitivement. Les passagers qui avaient une place chez toi sont prévenus et cherchent à nouveau."
+        },
+        "2": {
+          "title": "Sans accès à ton appareil",
+          "body": "Écris-nous à {{email}} en indiquant ton numéro de téléphone et, si possible, le nom des événements concernés. Nous effaçons les inscriptions correspondantes sous 30 jours et te confirmons la suppression."
+        },
+        "3": {
+          "title": "Ce qui est gardé",
+          "body": "Rien de personnel. Seuls le journal des notifications (7 jours) et le registre anti-abus (2 jours) s'effacent d'eux-mêmes à la fin de ce délai."
+        }
+      },
+      "action": "Effacer mon compte sur cet appareil"
+    }
   }
 }

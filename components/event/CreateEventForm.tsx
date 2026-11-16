@@ -14,6 +14,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SwitchRow } from '@/components/ui/SwitchRow';
 import { TextField } from '@/components/ui/TextField';
 import { TimeField } from '@/components/ui/TimeField';
+import { LegalLinks } from '@/components/legal/LegalLinks';
 import { moveToDay, startOfDay } from '@/lib/dates/calendar';
 import { useTheme } from '@/lib/design/use-theme';
 import { EVENT_TYPES, type EventDraft, type EventType } from '@/lib/events/types';
@@ -21,6 +22,8 @@ import { addMinutes, keepWindowOrdered, timeSlots } from '@/lib/rides/time-slots
 import { TRIP_DIRECTIONS, type TripDirection } from '@/lib/rides/types';
 
 type CreateEventFormProps = {
+  /** Ouvre une page légale (rappel des conditions, à la création seulement). */
+  onOpenLegal?: (page: 'terms' | 'privacy') => void;
   onClose: () => void;
   onCreate: (draft: EventDraft) => void;
   /** Événement à modifier : le formulaire est pré-rempli et le bouton enregistre. */
@@ -38,6 +41,7 @@ const MAX_DURATION_MINUTES = 12 * 60;
 
 /** Écran O1 : l'organisateur crée un événement (ou le modifie). */
 export function CreateEventForm({
+  onOpenLegal,
   onClose,
   onCreate,
   initial,
@@ -233,6 +237,7 @@ export function CreateEventForm({
           />
         </>
       ) : null}
+      {!editing && onOpenLegal ? <LegalLinks onOpen={onOpenLegal} /> : null}
     </Screen>
   );
 }

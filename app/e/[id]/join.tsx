@@ -6,6 +6,7 @@ import { joinEvent } from '@/lib/data/commands';
 import { useEventContext, useSingleFlight } from '@/lib/data/hooks';
 import { driverLegsOf, myParticipant } from '@/lib/data/selectors';
 import { getAppData } from '@/lib/data/store';
+import { LEGAL_PAGES } from '@/lib/legal/config';
 import { askForNotifications } from '@/lib/notifications/use-notifications';
 
 /** I2 — étape 1 du parcours invité : comment viens-tu ? (aussi pour modifier son inscription) */
@@ -51,6 +52,7 @@ export default function JoinRideRoute() {
         directions={event.directions}
         initial={initial}
         onBack={goBack}
+        onOpenLegal={(page) => router.push(LEGAL_PAGES[page])}
         onSubmit={(draft) =>
           void once(async () => {
             // Refusé (pas de réseau, événement supprimé…) : on reste ici, la raison est affichée.

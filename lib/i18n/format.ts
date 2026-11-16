@@ -43,6 +43,15 @@ export function formatDay(date: Date, language: Language): string {
   return day.charAt(0).toLocaleUpperCase(locale) + day.slice(1);
 }
 
+/** Date complète, avec l'année : « 16 novembre 2026 » (documents datés). */
+export function formatFullDate(date: Date, language: Language): string {
+  return new Intl.DateTimeFormat(LOCALES[language], {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(date);
+}
+
 /** « Samedi 14 juin · 19h30 – 01h00 » */
 export function formatSchedule(start: Date, end: Date, language: Language): string {
   return `${formatDay(start, language)} · ${formatTime(start, language)} – ${formatTime(end, language)}`;
