@@ -63,6 +63,7 @@
       "driver": "Inscription enregistrée : tu viens avec ta voiture.",
       "passenger": "Inscription enregistrée : tu cherches une place."
     },
+    "addToCalendar": "Ajouter à mon agenda",
     "openDashboard": "Voir le tableau de bord"
   },
   "join": {

@@ -17,7 +17,11 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.rudyhaddad.rido"
+      "package": "com.rudyhaddad.rido",
+      "blockedPermissions": [
+        "android.permission.READ_CALENDAR",
+        "android.permission.WRITE_CALENDAR"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -42,6 +46,15 @@
         "expo-notifications",
         {
           "color": "#1D2840"
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "writeOnlyAccess": true,
+          "writeOnlyCalendarPermission": "Rido adds the event to your calendar.",
+          "calendarPermission": false,
+          "remindersPermission": false
         }
       ]
     ],

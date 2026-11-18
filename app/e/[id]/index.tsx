@@ -2,6 +2,8 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
 import { EventInvitation } from '@/components/event/EventInvitation';
 import { EventNotFound } from '@/components/event/EventNotFound';
+import { addToCalendar } from '@/lib/calendar/add-to-calendar';
+import { calendarEntryOf } from '@/lib/calendar/calendar-event';
 import { useEventContext } from '@/lib/data/hooks';
 import { myRidePath } from '@/lib/data/navigation';
 import { isOrganizer } from '@/lib/data/selectors';
@@ -27,6 +29,7 @@ export default function EventInvitationRoute() {
           onOpenDashboard={() =>
             router.push({ pathname: '/events/[id]', params: { id: event.id } })
           }
+          onAddToCalendar={() => void addToCalendar(calendarEntryOf(summary))}
         />
       ) : (
         <EventNotFound loading={loading} />

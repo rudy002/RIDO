@@ -6,7 +6,12 @@ import { WEDDING as DEMO_EVENT } from '@/lib/data/__fixtures__/demo';
 
 import { EventInvitation } from '../EventInvitation';
 
-const noop = { onJoin: jest.fn(), onOpenMyRide: jest.fn(), onOpenDashboard: jest.fn() };
+const noop = {
+  onJoin: jest.fn(),
+  onOpenMyRide: jest.fn(),
+  onOpenDashboard: jest.fn(),
+  onAddToCalendar: jest.fn(),
+};
 
 describe('EventInvitation', () => {
   beforeAll(async () => {
@@ -30,6 +35,15 @@ describe('EventInvitation', () => {
       <EventInvitation event={{ ...DEMO_EVENT, description: 'Tenue blanche exigée' }} {...noop} />
     );
     expect(screen.getByText('Tenue blanche exigée')).toBeOnTheScreen();
+  });
+
+  it('propose d’ajouter l’événement à son agenda', async () => {
+    const onAddToCalendar = jest.fn();
+    await render(
+      <EventInvitation event={DEMO_EVENT} {...noop} onAddToCalendar={onAddToCalendar} />
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Ajouter à mon agenda' }));
+    expect(onAddToCalendar).toHaveBeenCalledTimes(1);
   });
 
   it('accorde les libellés au singulier', async () => {
@@ -62,6 +76,7 @@ describe('EventInvitation', () => {
         onJoin={onJoin}
         onOpenMyRide={onOpenMyRide}
         onOpenDashboard={onOpenDashboard}
+        onAddToCalendar={jest.fn()}
       />
     );
 

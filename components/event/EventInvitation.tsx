@@ -26,6 +26,8 @@ type EventInvitationProps = {
   onJoin: () => void;
   onOpenMyRide: () => void;
   onOpenDashboard: () => void;
+  /** Ajoute l'événement à l'agenda du téléphone (ou Google Agenda sur le site). */
+  onAddToCalendar: () => void;
   /** Absent quand l'invitation est le premier écran (lien ouvert depuis WhatsApp). */
   onBack?: () => void;
 };
@@ -38,6 +40,7 @@ export function EventInvitation({
   onJoin,
   onOpenMyRide,
   onOpenDashboard,
+  onAddToCalendar,
   onBack,
 }: EventInvitationProps) {
   const { t } = useTranslation();
@@ -101,6 +104,8 @@ export function EventInvitation({
       ) : (
         <HowItWorks />
       )}
+
+      <LinkButton label={t('invitation.addToCalendar')} onPress={onAddToCalendar} />
 
       {isOrganizer ? (
         <LinkButton label={t('invitation.openDashboard')} onPress={onOpenDashboard} />
