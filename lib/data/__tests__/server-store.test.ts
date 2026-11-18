@@ -219,6 +219,7 @@ describe('actions envoyées au serveur', () => {
         endsAt: new Date('2027-06-14T22:00:00Z'),
         directions: ['outbound'],
         description: '',
+        venuePlaceId: null,
       },
       'IL'
     );
@@ -243,6 +244,7 @@ describe('actions envoyées au serveur', () => {
         endsAt: new Date('2027-06-14T22:00:00Z'),
         directions: ['outbound'],
         description: '',
+        venuePlaceId: null,
       },
       'IL'
     );

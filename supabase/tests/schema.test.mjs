@@ -1085,6 +1085,72 @@ describe('description de l’événement', () => {
   });
 });
 
+describe('ville du lieu de l’événement', () => {
+  const create = (user, placeId) =>
+    as(user, () =>
+      rpc(
+        'create_event',
+        'lieu',
+        EVENT.type,
+        EVENT.title,
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        EVENT.country,
+        EVENT.directions,
+        'Léa Cohen',
+        null,
+        placeId
+      )
+    );
+  const update = (user, eventId, placeId) =>
+    as(user, () =>
+      rpc(
+        'update_event',
+        eventId,
+        EVENT.type,
+        EVENT.title,
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        EVENT.directions,
+        null,
+        placeId
+      )
+    );
+  const placeOf = (eventId) =>
+    q('select venue_place_id p from public.events where id = $1', [eventId]).then(
+      (rows) => rows[0].p
+    );
+
+  before(async () => {
+    for (const name of ['venueOrg', 'venueGuest']) await newUser(name);
+  });
+
+  it('enregistre la ville choisie et la montre dans l’aperçu', async () => {
+    const id = await create('venueOrg', '295629');
+    assert.equal(await placeOf(id), '295629');
+    assert.equal((await as('venueGuest', () => rpc('event_preview', id))).venue_place_id, '295629');
+    // Ancienne version de l'appli : pas de ville.
+    assert.equal(await placeOf(await createEvent('venueOrg')), null);
+  });
+
+  it('la change, la garde sans valeur envoyée, la retire avec un texte vide', async () => {
+    const id = await create('venueOrg', '295629');
+    await update('venueOrg', id, '293397');
+    assert.equal(await placeOf(id), '293397');
+    await update('venueOrg', id, null);
+    assert.equal(await placeOf(id), '293397');
+    await update('venueOrg', id, '');
+    assert.equal(await placeOf(id), null);
+  });
+
+  it('refuse un identifiant qui n’est pas un numéro de la liste', async () => {
+    await assert.rejects(create('venueOrg', 'Rue Secrète 12'));
+    await assert.rejects(create('venueOrg', '1234567890123'));
+  });
+});
+
 describe('anti-abus', () => {
   const refusedFor429 = (error) => error.code === 'PT429';
 

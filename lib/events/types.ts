@@ -18,6 +18,8 @@ export type EventSummary = {
   organizerName?: string;
   /** Petit texte de l'organisateur ; absent s'il n'en a pas écrit. */
   description?: string;
+  /** Ville ou quartier du lieu (liste de l'appli) ; absent pour un ancien événement. */
+  venuePlaceId?: string;
   seatsOffered: number;
   guestsCount: number;
   /** Créneau conseillé pour le trajet aller. */
@@ -41,6 +43,8 @@ export type EventDraft = {
   directions: TripDirection[];
   /** Facultative : vide = pas de description. */
   description: string;
+  /** Ville ou quartier du lieu choisi dans la liste ; null : saisie libre ou pays sans liste. */
+  venuePlaceId: string | null;
 };
 
 /** Longueur maximale de la description (vérifiée aussi par le serveur). */

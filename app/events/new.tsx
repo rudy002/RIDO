@@ -13,17 +13,19 @@ export default function NewEventRoute() {
   const router = useRouter();
   const once = useSingleFlight();
 
+  const country = defaultEventCountry(deviceCountry());
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   return (
     <>
       <Stack.Screen options={{ headerShown: false, presentation: 'modal' }} />
       <CreateEventForm
+        country={country}
         onClose={close}
         onOpenLegal={(page) => router.push(LEGAL_PAGES[page])}
         onCreate={(draft) =>
           void once(async () => {
-            const eventId = await createEvent(draft, defaultEventCountry(deviceCountry()));
+            const eventId = await createEvent(draft, country);
             // Refusé (pas de réseau…) : on reste sur le formulaire, la raison est affichée.
             if (eventId) askForNotifications();
             if (eventId)

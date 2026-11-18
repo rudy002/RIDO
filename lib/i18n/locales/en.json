@@ -257,6 +257,10 @@
       "label": "Venue",
       "placeholder": "Olive Grove Estate"
     },
+    "venueCity": {
+      "label": "Town of the venue",
+      "hint": "To show the event on the map."
+    },
     "description": {
       "label": "Description (optional)",
       "placeholder": "Dress code, parking, schedule… what guests should know.",

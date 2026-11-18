@@ -9,7 +9,9 @@ const TODAY = new Date(2025, 5, 2, 10, 0);
 async function renderForm() {
   const onCreate = jest.fn();
   const onClose = jest.fn();
-  await render(<CreateEventForm onClose={onClose} onCreate={onCreate} today={TODAY} />);
+  await render(
+    <CreateEventForm country="IL" onClose={onClose} onCreate={onCreate} today={TODAY} />
+  );
   return { onCreate, onClose };
 }
 
@@ -19,6 +21,10 @@ async function fillRequired() {
     'Mariage de Léa et Samuel'
   );
   await fireEvent.changeText(screen.getByLabelText('Lieu'), 'Domaine des Oliviers');
+  const city = screen.getByLabelText('Ville du lieu');
+  await fireEvent(city, 'focus');
+  await fireEvent.changeText(city, 'Ashd');
+  await fireEvent.press(screen.getByRole('button', { name: 'Ashdod' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Date, Choisir' }));
   await fireEvent.press(screen.getByRole('button', { name: 'Samedi 14 juin' }));
 }
@@ -63,6 +69,7 @@ describe('CreateEventForm', () => {
       endsAt: new Date(2025, 5, 15, 1, 0),
       directions: ['outbound', 'return'],
       description: '',
+      venuePlaceId: '295629',
     });
   });
 
@@ -79,6 +86,16 @@ describe('CreateEventForm', () => {
     expect(onCreate).toHaveBeenCalledWith(
       expect.objectContaining({ description: 'Tenue blanche' })
     );
+  });
+
+  it('demande la ville du lieu, choisie dans la liste, pour la carte', async () => {
+    await renderForm();
+    await fillRequired();
+    const submit = screen.getByRole('button', { name: 'Créer et obtenir le lien' });
+    expect(submit).toBeEnabled();
+    // Le texte change : la ville n'est plus choisie.
+    await fireEvent.changeText(screen.getByLabelText('Ville du lieu'), 'Ashdo');
+    expect(submit).toBeDisabled();
   });
 
   it('bloque et explique quand aucun trajet n’est choisi', async () => {
@@ -117,9 +134,11 @@ describe('CreateEventForm', () => {
       endsAt: new Date(2025, 5, 15, 1, 0),
       directions: ['outbound' as const, 'return' as const],
       description: 'Parking sur place',
+      venuePlaceId: '8598981',
     };
     await render(
       <CreateEventForm
+        country="IL"
         initial={initial}
         onClose={jest.fn()}
         onCreate={onCreate}
@@ -130,6 +149,7 @@ describe('CreateEventForm', () => {
 
     expect(screen.getByRole('header', { name: 'Modifier l’événement' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Lieu')).toHaveDisplayValue('Domaine des Oliviers');
+    expect(screen.getByLabelText('Ville du lieu')).toHaveDisplayValue('Florentin, Tel-Aviv');
     expect(screen.getByLabelText('Description (facultatif)')).toHaveDisplayValue(
       'Parking sur place'
     );

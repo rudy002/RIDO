@@ -99,6 +99,7 @@ const createEvent = (user, o = {}) =>
     p_directions: o.directions ?? ['outbound'],
     p_organizer_name: 'Org Test',
     ...(o.description === undefined ? {} : { p_description: o.description }),
+    ...(o.placeId === undefined ? {} : { p_venue_place_id: o.placeId }),
   });
 
 const updateEvent = (user, id, o = {}) =>
@@ -339,6 +340,12 @@ describe('Supabase en conditions réelles', { skip: SKIP }, () => {
       await updateEvent(u.org, id, { description: '' });
       const [cleared] = await select(u.org, `events?id=eq.${enc(id)}&select=description`);
       assert.equal(cleared.description, null);
+    });
+
+    it('place l’événement dans une ville de la liste, visible dans l’invitation', async () => {
+      const id = await newEvent(u.org, { slug: 'ville', placeId: '295629' });
+      assert.equal((await rpc(u.x, 'event_preview', { p_id: id })).venue_place_id, '295629');
+      await assert.rejects(newEvent(u.org, { slug: 'ville', placeId: '12 rue Secrète' }));
     });
 
     it('montre l’invitation à qui a le lien, sans nom, numéro ni adresse', async () => {

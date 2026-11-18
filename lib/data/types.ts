@@ -26,6 +26,8 @@ export const storedEventSchema = z.object({
   organizerName: z.string().optional(),
   /** Petit texte de l'organisateur (500 caractères au plus) ; absent s'il n'en a pas écrit. */
   description: z.string().optional(),
+  /** Ville ou quartier du lieu (identifiant de la liste de l'appli) : place l'événement sur la carte. */
+  venuePlaceId: z.string().optional(),
 });
 
 /** Une personne inscrite au covoiturage d'un événement (une inscription par personne et par événement). */

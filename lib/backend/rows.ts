@@ -31,6 +31,7 @@ export const eventRowSchema = z.object({
   organizer_name: optionalText,
   // Absente tant que la mise à jour n° 5 de la base n'est pas appliquée.
   description: optionalText.optional(),
+  venue_place_id: optionalText.optional(),
 });
 
 export const participantRowSchema = z.object({
@@ -100,6 +101,7 @@ export const previewRowSchema = z.object({
   directions: z.array(text),
   organizer_name: optionalText,
   description: optionalText.optional(),
+  venue_place_id: optionalText.optional(),
   guests_count: count,
   seats_offered: count,
   zones: z.array(z.object({ place_id: text, count })),
@@ -181,6 +183,7 @@ export function toAppData(
       organizerId: event.organizer_id,
       ...(event.organizer_name ? { organizerName: event.organizer_name } : {}),
       ...(event.description ? { description: event.description } : {}),
+      ...(event.venue_place_id ? { venuePlaceId: event.venue_place_id } : {}),
     })),
     participants: rows.participants.map((participant) => ({
       id: participant.id,
@@ -245,6 +248,7 @@ export function toEventPreview(row: PreviewRow): EventPreview {
       organizerId: '',
       ...(row.organizer_name ? { organizerName: row.organizer_name } : {}),
       ...(row.description ? { description: row.description } : {}),
+      ...(row.venue_place_id ? { venuePlaceId: row.venue_place_id } : {}),
     },
     guestsCount: row.guests_count,
     seatsOffered: row.seats_offered,

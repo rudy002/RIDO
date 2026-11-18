@@ -52,7 +52,9 @@ export default function EditEventRoute() {
           endsAt: event.endsAt,
           directions: event.directions,
           description: event.description ?? '',
+          venuePlaceId: event.venuePlaceId ?? null,
         }}
+        country={event.country}
         onClose={close}
         onCreate={(draft) => {
           const lost = registrationsLostBy(getAppData(), event.id, draft);

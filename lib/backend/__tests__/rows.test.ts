@@ -254,6 +254,10 @@ describe('invitation reçue par lien (pas encore inscrit)', () => {
     const rows = serverRows();
     const withText = { ...rows, events: [{ ...rows.events[0], description: 'Parking gratuit' }] };
     expect(toAppData(withText, ME).events[0].description).toBe('Parking gratuit');
+    expect(toEventPreview({ ...previewRow, venue_place_id: '293397' }).event.venuePlaceId).toBe(
+      '293397'
+    );
+    expect(toAppData(rows, ME).events[0]).not.toHaveProperty('venuePlaceId');
   });
 
   it('donne l’événement sans son organisateur', () => {
