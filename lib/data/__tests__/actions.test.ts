@@ -38,7 +38,6 @@ describe('actions', () => {
       endsAt: new Date(2025, 6, 1, 23),
       directions: ['outbound' as const],
       description: '',
-      venuePlaceId: null,
     };
     const created = createEvent(data, draft, 'IL');
     expect(created.eventId).toBe('new-2');
@@ -65,7 +64,6 @@ describe('actions', () => {
         endsAt: new Date(2025, 6, 1, 16),
         directions: ['outbound', 'return'],
         description: '',
-        venuePlaceId: null,
       },
       'IL'
     );
@@ -152,7 +150,6 @@ describe('modification d’un événement', () => {
     endsAt: new Date(2025, 5, 22, 2, 0),
     directions: ['outbound' as const, 'return' as const],
     description: '',
-    venuePlaceId: null,
   };
 
   it('décale les départs des conducteurs avec l’horaire de l’événement', () => {
@@ -173,7 +170,6 @@ describe('modification d’un événement', () => {
     const described = updateEvent(data, DEMO_EVENT_ID, {
       ...draft,
       description: ' Tenue blanche ',
-      venuePlaceId: null,
     });
     expect(described.events.find((e) => e.id === DEMO_EVENT_ID)?.description).toBe('Tenue blanche');
     const cleared = updateEvent(described, DEMO_EVENT_ID, { ...draft, description: '  ' });

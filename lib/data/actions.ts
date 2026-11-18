@@ -56,7 +56,6 @@ export function createEvent(
           organizerId: data.userId,
           ...(organizerName ? { organizerName } : {}),
           ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
-          ...(draft.venuePlaceId ? { venuePlaceId: draft.venuePlaceId } : {}),
         },
       ],
     },
@@ -352,9 +351,9 @@ const shift = (date: Date, ms: number) => new Date(date.getTime() + ms);
  * changement d'horaire (aller : décalage du début ; retour : décalage de la fin) ; un trajet
  * retiré emporte ses inscriptions, et une personne qui n'a plus aucun trajet est désinscrite.
  */
-/** L'événement sans ce que l'organisateur peut retirer (description, ville du lieu). */
-function withoutOptional(event: StoredEvent): StoredEvent {
-  const { description: _description, venuePlaceId: _venuePlaceId, ...rest } = event;
+/** L'événement sans sa description (retirée quand l'organisateur l'efface). */
+function withoutDescription(event: StoredEvent): StoredEvent {
+  const { description: _removed, ...rest } = event;
   return rest;
 }
 
@@ -370,7 +369,7 @@ export function updateEvent(data: AppData, eventId: string, draft: EventDraft): 
     events: data.events.map((e) =>
       e.id === eventId
         ? {
-            ...withoutOptional(e),
+            ...withoutDescription(e),
             type: draft.type,
             title: draft.name,
             venue: draft.venue,
@@ -378,7 +377,6 @@ export function updateEvent(data: AppData, eventId: string, draft: EventDraft): 
             endsAt: draft.endsAt,
             directions: draft.directions,
             ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
-            ...(draft.venuePlaceId ? { venuePlaceId: draft.venuePlaceId } : {}),
           }
         : e
     ),

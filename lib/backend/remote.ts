@@ -42,7 +42,6 @@ export function createEvent(
     p_organizer_name: organizerName ?? null,
     // Envoyée seulement si elle existe : une création reste possible sur une base pas encore à jour.
     ...(draft.description.trim() ? { p_description: draft.description.trim() } : {}),
-    ...(draft.venuePlaceId ? { p_venue_place_id: draft.venuePlaceId } : {}),
   });
 }
 
@@ -57,7 +56,6 @@ export function updateEvent(client: SupabaseClient, eventId: string, draft: Even
     p_directions: draft.directions,
     // Toujours envoyée : un texte vide retire la description.
     p_description: draft.description.trim(),
-    p_venue_place_id: draft.venuePlaceId ?? '',
   });
 }
 
