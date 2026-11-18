@@ -8,7 +8,13 @@ import type { Booking, CarDraft, RideDraft, TripDirection } from '@/lib/rides/ty
 import { emptyData } from './demo';
 import { createId } from './ids';
 import { myParticipant } from './selectors';
-import type { AppData, DriverLegRecord, Participant, PassengerLegRecord } from './types';
+import type {
+  AppData,
+  DriverLegRecord,
+  Participant,
+  PassengerLegRecord,
+  StoredEvent,
+} from './types';
 
 /*
  * Actions sur les données : fonctions pures (données → nouvelles données), qui gardent tout cohérent.
@@ -49,6 +55,7 @@ export function createEvent(
           directions: draft.directions,
           organizerId: data.userId,
           ...(organizerName ? { organizerName } : {}),
+          ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
         },
       ],
     },
@@ -344,6 +351,12 @@ const shift = (date: Date, ms: number) => new Date(date.getTime() + ms);
  * changement d'horaire (aller : décalage du début ; retour : décalage de la fin) ; un trajet
  * retiré emporte ses inscriptions, et une personne qui n'a plus aucun trajet est désinscrite.
  */
+/** L'événement sans sa description (retirée quand l'organisateur l'efface). */
+function withoutDescription(event: StoredEvent): StoredEvent {
+  const { description: _removed, ...rest } = event;
+  return rest;
+}
+
 export function updateEvent(data: AppData, eventId: string, draft: EventDraft): AppData {
   const event = data.events.find((e) => e.id === eventId);
   if (!event) return data;
@@ -356,13 +369,14 @@ export function updateEvent(data: AppData, eventId: string, draft: EventDraft): 
     events: data.events.map((e) =>
       e.id === eventId
         ? {
-            ...e,
+            ...withoutDescription(e),
             type: draft.type,
             title: draft.name,
             venue: draft.venue,
             startsAt: draft.startsAt,
             endsAt: draft.endsAt,
             directions: draft.directions,
+            ...(draft.description.trim() ? { description: draft.description.trim() } : {}),
           }
         : e
     ),

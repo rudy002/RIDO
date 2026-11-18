@@ -31,6 +31,7 @@ type TextFieldProps = Pick<
   | 'onFocus'
   | 'onBlur'
   | 'testID'
+  | 'multiline'
 > & {
   label: string;
   /** Libellé lu par les lecteurs d'écran mais non affiché (champ de recherche). */
@@ -50,6 +51,7 @@ export function TextField({
   style,
   onFocus,
   onBlur,
+  multiline = false,
   ...inputProps
 }: TextFieldProps) {
   const { components, colors, spacing, isRTL } = useTheme();
@@ -61,6 +63,7 @@ export function TextField({
       <TextInput
         {...inputProps}
         ref={ref}
+        multiline={multiline}
         accessibilityLabel={label}
         accessibilityHint={hint}
         placeholderTextColor={colors.textMuted}
@@ -76,6 +79,7 @@ export function TextField({
         style={[
           components.input.container,
           components.input.text,
+          multiline && components.inputMultiline,
           // Un TextInput ne suit pas le sens de son parent : alignement explicite selon la langue.
           { textAlign: isRTL ? 'right' : 'left' },
           focused && { borderColor: colors.inverse },

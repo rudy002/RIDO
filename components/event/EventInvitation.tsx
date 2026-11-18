@@ -74,6 +74,7 @@ export function EventInvitation({
         endsAt={event.endsAt}
         venue={event.venue}
         organizerName={event.organizerName}
+        description={event.description}
       />
 
       <View style={{ flexDirection: 'row', gap: spacing.md }}>

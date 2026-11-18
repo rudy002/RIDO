@@ -16,6 +16,8 @@ export type EventSummary = {
   country: CountryCode;
   /** Absent tant que l'organisateur n'a pas donné son nom. */
   organizerName?: string;
+  /** Petit texte de l'organisateur ; absent s'il n'en a pas écrit. */
+  description?: string;
   seatsOffered: number;
   guestsCount: number;
   /** Créneau conseillé pour le trajet aller. */
@@ -37,7 +39,12 @@ export type EventDraft = {
   endsAt: Date;
   /** Trajets à organiser : l'aller, le retour ou les deux. */
   directions: TripDirection[];
+  /** Facultative : vide = pas de description. */
+  description: string;
 };
+
+/** Longueur maximale de la description (vérifiée aussi par le serveur). */
+export const EVENT_DESCRIPTION_MAX = 500;
 
 /** Invité qui n'a encore trouvé aucun trajet. */
 export type UnmatchedGuest = {

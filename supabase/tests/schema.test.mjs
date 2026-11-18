@@ -990,6 +990,101 @@ describe('notifications : robustesse', () => {
   });
 });
 
+describe('description de l’événement', () => {
+  const describeAs = (user, eventId, description) =>
+    as(user, () =>
+      rpc(
+        'update_event',
+        eventId,
+        EVENT.type,
+        EVENT.title,
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        EVENT.directions,
+        description
+      )
+    );
+  const descriptionOf = (eventId) =>
+    q('select description from public.events where id = $1', [eventId]).then(
+      (rows) => rows[0].description
+    );
+  const createWith = (user, description) =>
+    as(user, () =>
+      rpc(
+        'create_event',
+        'fete',
+        EVENT.type,
+        EVENT.title,
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        EVENT.country,
+        EVENT.directions,
+        'Léa Cohen',
+        description
+      )
+    );
+
+  before(async () => {
+    for (const name of ['writer', 'reader']) await newUser(name);
+  });
+
+  it('enregistre la description à la création, sans espaces autour', async () => {
+    const id = await createWith('writer', '  Tenue blanche.\nParking sur place.  ');
+    assert.equal(await descriptionOf(id), 'Tenue blanche.\nParking sur place.');
+    // Sans description (ancienne version de l'appli) : rien.
+    assert.equal(await descriptionOf(await createEvent('writer')), null);
+    assert.equal(await descriptionOf(await createWith('writer', '   ')), null);
+  });
+
+  it('la montre dans l’aperçu de l’invitation', async () => {
+    const id = await createWith('writer', 'Soirée dansante');
+    const preview = await as('reader', () => rpc('event_preview', id));
+    assert.equal(preview.description, 'Soirée dansante');
+  });
+
+  it('modifie, garde ou retire la description', async () => {
+    const id = await createWith('writer', 'Avant');
+    await describeAs('writer', id, 'Après');
+    assert.equal(await descriptionOf(id), 'Après');
+    // Ancienne version de l'appli (sans description) : elle est gardée.
+    await as('writer', () =>
+      rpc(
+        'update_event',
+        id,
+        EVENT.type,
+        EVENT.title,
+        EVENT.starts,
+        EVENT.ends,
+        EVENT.venue,
+        EVENT.directions
+      )
+    );
+    assert.equal(await descriptionOf(id), 'Après');
+    await describeAs('writer', id, '');
+    assert.equal(await descriptionOf(id), null);
+  });
+
+  it('refuse plus de 500 caractères, et qu’un autre la change', async () => {
+    await assert.rejects(createWith('writer', 'a'.repeat(501)));
+    const id = await createWith('writer', 'a'.repeat(500));
+    await assert.rejects(describeAs('reader', id, 'Piraté'), (error) => error.code === 'PT404');
+    assert.equal(await descriptionOf(id), 'a'.repeat(500));
+  });
+
+  it('ne prévient personne pour un simple changement de description', async () => {
+    const id = await createWith('writer', 'Avant');
+    await join('reader', id, 'passenger');
+    await as('reader', () =>
+      rpc('register_push_token', 'ExponentPushToken[reader-0123456789]', 'fr')
+    );
+    const before = await count('select count(*) n from public.push_outbox');
+    await describeAs('writer', id, 'Après');
+    assert.equal(await count('select count(*) n from public.push_outbox'), before);
+  });
+});
+
 describe('anti-abus', () => {
   const refusedFor429 = (error) => error.code === 'PT429';
 

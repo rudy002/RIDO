@@ -18,9 +18,11 @@ type EventHeroCardProps = {
   venue: string;
   /** Ligne « organisé par » masquée si l'organisateur n'a pas donné son nom. */
   organizerName?: string;
+  /** Petit texte de l'organisateur, sous le titre. */
+  description?: string;
 };
 
-/** Grande carte d'en-tête d'un événement : type, nom, date, lieu, organisateur. */
+/** Grande carte d'en-tête d'un événement : type, nom, description, date, lieu, organisateur. */
 export function EventHeroCard({
   type,
   title,
@@ -28,6 +30,7 @@ export function EventHeroCard({
   endsAt,
   venue,
   organizerName,
+  description,
 }: EventHeroCardProps) {
   const { t } = useTranslation();
   const { language, spacing } = useTheme();
@@ -38,6 +41,7 @@ export function EventHeroCard({
       <AppText variant="display" color="onInverse" accessibilityRole="header">
         {title}
       </AppText>
+      {description ? <AppText color="onInverse">{description}</AppText> : null}
       <View style={{ gap: spacing.sm }}>
         <InfoRow
           icon={Calendar}

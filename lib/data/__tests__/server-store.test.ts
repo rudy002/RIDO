@@ -218,6 +218,7 @@ describe('actions envoyées au serveur', () => {
         startsAt: new Date('2027-06-14T16:00:00Z'),
         endsAt: new Date('2027-06-14T22:00:00Z'),
         directions: ['outbound'],
+        description: '',
       },
       'IL'
     );
@@ -241,6 +242,7 @@ describe('actions envoyées au serveur', () => {
         startsAt: new Date('2027-06-14T16:00:00Z'),
         endsAt: new Date('2027-06-14T22:00:00Z'),
         directions: ['outbound'],
+        description: '',
       },
       'IL'
     );

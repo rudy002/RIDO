@@ -152,6 +152,7 @@ describe('conversion des données du serveur', () => {
     const data = toAppData(serverRows(), ME);
     expect(data.events[0].startsAt).toEqual(new Date('2027-06-14T16:30:00Z'));
     expect(data.events[0]).not.toHaveProperty('organizerName');
+    expect(data.events[0]).not.toHaveProperty('description');
     const back = data.driverLegs.find((leg) => leg.id === 'car-back');
     expect(back?.departure).toEqual({ from: new Date('2027-06-14T22:30:00Z') });
     const pia = data.participants.find((p) => p.id === 'pia');
@@ -241,6 +242,18 @@ describe('invitation reçue par lien (pas encore inscrit)', () => {
       if (!event) throw new Error('aperçu absent');
       expect(isOrganizer(data, event)).toBe(false);
     }
+  });
+
+  it('donne la description de l’organisateur, et accepte une base pas encore à jour', () => {
+    expect(
+      toEventPreview({ ...previewRow, description: 'Rooftop, tenue légère' }).event.description
+    ).toBe('Rooftop, tenue légère');
+    expect(toEventPreview({ ...previewRow, description: null }).event).not.toHaveProperty(
+      'description'
+    );
+    const rows = serverRows();
+    const withText = { ...rows, events: [{ ...rows.events[0], description: 'Parking gratuit' }] };
+    expect(toAppData(withText, ME).events[0].description).toBe('Parking gratuit');
   });
 
   it('donne l’événement sans son organisateur', () => {

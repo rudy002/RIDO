@@ -25,6 +25,13 @@ describe('EventInvitation', () => {
     expect(screen.getByLabelText('18 invités inscrits')).toBeOnTheScreen();
   });
 
+  it('affiche la description de l’organisateur, s’il en a écrit une', async () => {
+    await render(
+      <EventInvitation event={{ ...DEMO_EVENT, description: 'Tenue blanche exigée' }} {...noop} />
+    );
+    expect(screen.getByText('Tenue blanche exigée')).toBeOnTheScreen();
+  });
+
   it('accorde les libellés au singulier', async () => {
     await render(
       <EventInvitation event={{ ...DEMO_EVENT, seatsOffered: 1, guestsCount: 1 }} {...noop} />

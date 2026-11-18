@@ -98,6 +98,7 @@ const createEvent = (user, o = {}) =>
     p_country: 'IL',
     p_directions: o.directions ?? ['outbound'],
     p_organizer_name: 'Org Test',
+    ...(o.description === undefined ? {} : { p_description: o.description }),
   });
 
 const updateEvent = (user, id, o = {}) =>
@@ -109,6 +110,7 @@ const updateEvent = (user, id, o = {}) =>
     p_ends_at: o.ends ?? T(15, 1),
     p_venue: 'Domaine test',
     p_directions: o.directions ?? ['outbound'],
+    ...(o.description === undefined ? {} : { p_description: o.description }),
   });
 
 const joinArgs = (eventId, role, o = {}) => ({
@@ -324,6 +326,19 @@ describe('Supabase en conditions réelles', { skip: SKIP }, () => {
     it('accepte un lien en hébreu', async () => {
       const id = await newEvent(u.org, { slug: 'חתונה של דנה', title: 'חתונה' });
       assert.match(id, /^חתונה-של-דנה-[0-9a-f]{32}$/);
+    });
+
+    it('montre la description dans l’invitation ; seul l’organisateur la change', async () => {
+      const id = await newEvent(u.org, { slug: 'description', description: '  Tenue blanche  ' });
+      assert.equal((await rpc(u.x, 'event_preview', { p_id: id })).description, 'Tenue blanche');
+      // Sans description envoyée (ancienne version de l'appli) : elle est gardée.
+      await updateEvent(u.org, id, { title: 'Nouveau titre' });
+      const [kept] = await select(u.org, `events?id=eq.${enc(id)}&select=description`);
+      assert.equal(kept.description, 'Tenue blanche');
+      await assert.rejects(updateEvent(u.x, id, { description: 'Piraté' }));
+      await updateEvent(u.org, id, { description: '' });
+      const [cleared] = await select(u.org, `events?id=eq.${enc(id)}&select=description`);
+      assert.equal(cleared.description, null);
     });
 
     it('montre l’invitation à qui a le lien, sans nom, numéro ni adresse', async () => {

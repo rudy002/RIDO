@@ -257,6 +257,11 @@
       "label": "Venue",
       "placeholder": "Olive Grove Estate"
     },
+    "description": {
+      "label": "Description (optional)",
+      "placeholder": "Dress code, parking, schedule… what guests should know.",
+      "hint": "{{length}} / {{max}} characters. Visible to anyone with the link."
+    },
     "date": "Date",
     "datePlaceholder": "Choose",
     "start": "Start",

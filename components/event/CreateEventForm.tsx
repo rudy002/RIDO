@@ -17,7 +17,12 @@ import { TimeField } from '@/components/ui/TimeField';
 import { LegalLinks } from '@/components/legal/LegalLinks';
 import { moveToDay, startOfDay } from '@/lib/dates/calendar';
 import { useTheme } from '@/lib/design/use-theme';
-import { EVENT_TYPES, type EventDraft, type EventType } from '@/lib/events/types';
+import {
+  EVENT_DESCRIPTION_MAX,
+  EVENT_TYPES,
+  type EventDraft,
+  type EventType,
+} from '@/lib/events/types';
 import { addMinutes, keepWindowOrdered, timeSlots } from '@/lib/rides/time-slots';
 import { TRIP_DIRECTIONS, type TripDirection } from '@/lib/rides/types';
 
@@ -60,6 +65,7 @@ export function CreateEventForm({
   const [type, setType] = useState<EventType>(initial?.type ?? 'wedding');
   const [name, setName] = useState(initial?.name ?? '');
   const [venue, setVenue] = useState(initial?.venue ?? '');
+  const [description, setDescription] = useState(initial?.description ?? '');
   const [date, setDate] = useState<Date | null>(initial ? startOfDay(initial.startsAt) : null);
   // Heures posées sur le jour choisi (ou aujourd'hui en attendant) ; la fin peut être le lendemain.
   const [schedule, setSchedule] = useState(() => {
@@ -101,6 +107,7 @@ export function CreateEventForm({
       startsAt: schedule.from,
       endsAt: schedule.to,
       directions,
+      description: description.trim(),
     });
   };
 
@@ -160,6 +167,20 @@ export function CreateEventForm({
         onChangeText={setVenue}
         autoCapitalize="words"
         returnKeyType="done"
+      />
+
+      <TextField
+        label={t('createEvent.description.label')}
+        placeholder={t('createEvent.description.placeholder')}
+        hint={t('createEvent.description.hint', {
+          length: description.length,
+          max: EVENT_DESCRIPTION_MAX,
+        })}
+        value={description}
+        onChangeText={setDescription}
+        maxLength={EVENT_DESCRIPTION_MAX}
+        autoCapitalize="sentences"
+        multiline
       />
 
       <View style={{ flexDirection: 'row', gap: spacing.md }}>

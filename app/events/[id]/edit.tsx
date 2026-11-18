@@ -51,6 +51,7 @@ export default function EditEventRoute() {
           startsAt: event.startsAt,
           endsAt: event.endsAt,
           directions: event.directions,
+          description: event.description ?? '',
         }}
         onClose={close}
         onCreate={(draft) => {

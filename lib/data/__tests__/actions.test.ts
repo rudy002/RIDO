@@ -37,11 +37,17 @@ describe('actions', () => {
       startsAt: new Date(2025, 6, 1, 20),
       endsAt: new Date(2025, 6, 1, 23),
       directions: ['outbound' as const],
+      description: '',
     };
     const created = createEvent(data, draft, 'IL');
     expect(created.eventId).toBe('new-2');
     const event = created.data.events.find((e) => e.id === 'new-2');
     expect(event).toMatchObject({ organizerId: 'me', organizerName: 'David Cohen', country: 'IL' });
+    expect(event).not.toHaveProperty('description');
+    const described = createEvent(data, { ...draft, description: 'Pizza' }, 'IL');
+    expect(described.data.events.find((e) => e.id === described.eventId)?.description).toBe(
+      'Pizza'
+    );
     expect(
       createEvent(created.data, { ...draft, name: 'Mariage de Léa et Samuel' }, 'IL').eventId
     ).toBe('lea-samuel');
@@ -57,6 +63,7 @@ describe('actions', () => {
         startsAt: new Date(2025, 6, 1, 12),
         endsAt: new Date(2025, 6, 1, 16),
         directions: ['outbound', 'return'],
+        description: '',
       },
       'IL'
     );
@@ -142,6 +149,7 @@ describe('modification d’un événement', () => {
     startsAt: new Date(2025, 5, 21, 20, 30),
     endsAt: new Date(2025, 5, 22, 2, 0),
     directions: ['outbound' as const, 'return' as const],
+    description: '',
   };
 
   it('décale les départs des conducteurs avec l’horaire de l’événement', () => {
@@ -156,6 +164,16 @@ describe('modification d’un événement', () => {
     expect(edited.driverLegs.find((l) => l.id === 'd-david-ret')?.departure.from).toEqual(
       new Date(2025, 5, 22, 1, 30)
     );
+  });
+
+  it('ajoute, change ou retire la description', () => {
+    const described = updateEvent(data, DEMO_EVENT_ID, {
+      ...draft,
+      description: ' Tenue blanche ',
+    });
+    expect(described.events.find((e) => e.id === DEMO_EVENT_ID)?.description).toBe('Tenue blanche');
+    const cleared = updateEvent(described, DEMO_EVENT_ID, { ...draft, description: '  ' });
+    expect(cleared.events.find((e) => e.id === DEMO_EVENT_ID)).not.toHaveProperty('description');
   });
 
   it('retire les inscriptions d’un trajet supprimé, et prévient avant', () => {

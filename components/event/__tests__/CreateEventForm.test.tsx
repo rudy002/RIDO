@@ -62,7 +62,23 @@ describe('CreateEventForm', () => {
       startsAt: new Date(2025, 5, 14, 19, 30),
       endsAt: new Date(2025, 5, 15, 1, 0),
       directions: ['outbound', 'return'],
+      description: '',
     });
+  });
+
+  it('envoie la description facultative, sans espaces autour, et compte les caractères', async () => {
+    const { onCreate } = await renderForm();
+    await fillRequired();
+    const field = screen.getByLabelText('Description (facultatif)');
+    expect(screen.getByText(/^0 \/ 500 caractères/)).toBeOnTheScreen();
+
+    await fireEvent.changeText(field, '  Tenue blanche  ');
+    expect(screen.getByText(/^17 \/ 500 caractères/)).toBeOnTheScreen();
+    await fireEvent.press(screen.getByRole('button', { name: 'Créer et obtenir le lien' }));
+
+    expect(onCreate).toHaveBeenCalledWith(
+      expect.objectContaining({ description: 'Tenue blanche' })
+    );
   });
 
   it('bloque et explique quand aucun trajet n’est choisi', async () => {
@@ -100,6 +116,7 @@ describe('CreateEventForm', () => {
       startsAt: new Date(2025, 5, 14, 19, 30),
       endsAt: new Date(2025, 5, 15, 1, 0),
       directions: ['outbound' as const, 'return' as const],
+      description: 'Parking sur place',
     };
     await render(
       <CreateEventForm
@@ -113,6 +130,9 @@ describe('CreateEventForm', () => {
 
     expect(screen.getByRole('header', { name: 'Modifier l’événement' })).toBeOnTheScreen();
     expect(screen.getByLabelText('Lieu')).toHaveDisplayValue('Domaine des Oliviers');
+    expect(screen.getByLabelText('Description (facultatif)')).toHaveDisplayValue(
+      'Parking sur place'
+    );
     expect(screen.getByRole('button', { name: 'Date, Sam. 14/06' })).toBeOnTheScreen();
 
     await fireEvent.changeText(screen.getByLabelText('Lieu'), 'Salle des fêtes');

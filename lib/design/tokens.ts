@@ -95,6 +95,7 @@ export const sizes = {
   buttonPrimary: 60,
   buttonSecondary: 52,
   input: 56,
+  inputMultiline: 120, // hauteur de départ d'un champ sur plusieurs lignes (description)
   segment: 52,
   touchMin: 48,
   avatar: 48,
@@ -227,6 +228,13 @@ export const components = (c: Colors) => ({
     },
     text: { fontFamily: fonts.bold, fontSize: 17, color: c.text },
     label: { ...typography.label, color: c.text, marginBottom: 6 },
+  },
+  // Champ sur plusieurs lignes : grandit avec le texte, à partir de `sizes.inputMultiline`.
+  inputMultiline: {
+    height: 'auto' as const,
+    minHeight: sizes.inputMultiline,
+    paddingVertical: spacing.md,
+    textAlignVertical: 'top' as const,
   },
   segmented: {
     container: {

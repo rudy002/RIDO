@@ -261,6 +261,11 @@
       "label": "Lieu",
       "placeholder": "Domaine des Oliviers"
     },
+    "description": {
+      "label": "Description (facultatif)",
+      "placeholder": "Tenue, parking, programme… ce que les invités doivent savoir.",
+      "hint": "{{length}} / {{max}} caractères. Visible par tous ceux qui ont le lien."
+    },
     "date": "Date",
     "datePlaceholder": "Choisir",
     "start": "Début",

@@ -24,6 +24,8 @@ export const storedEventSchema = z.object({
   /** Utilisateur qui a créé l'événement. */
   organizerId: z.string(),
   organizerName: z.string().optional(),
+  /** Petit texte de l'organisateur (500 caractères au plus) ; absent s'il n'en a pas écrit. */
+  description: z.string().optional(),
 });
 
 /** Une personne inscrite au covoiturage d'un événement (une inscription par personne et par événement). */

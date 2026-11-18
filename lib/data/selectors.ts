@@ -137,6 +137,7 @@ export function eventSummary(data: AppData, event: StoredEvent, language: Langua
     venue: event.venue,
     country: event.country,
     organizerName: event.organizerName,
+    description: event.description,
     seatsOffered,
     guestsCount: preview
       ? preview.guestsCount
