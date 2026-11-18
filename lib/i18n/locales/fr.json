@@ -235,7 +235,6 @@
     "people_other": "{{count}} personnes",
     "contact": "Contacter",
     "cancel": "Je ne peux plus conduire",
-    "whatsappMessage": "Bonjour {{name}}, je conduis via Rido et j’ai une place dans ma voiture.",
     "cancelConfirm": {
       "title": "Ne plus conduire ?",
       "message": "Ta voiture sera retirée du covoiturage. Les passagers qui avaient une place chez toi chercheront à nouveau.",
@@ -577,6 +576,21 @@
         }
       },
       "action": "Effacer mon compte sur cet appareil"
+    }
+  },
+  "contactMessage": {
+    "toDriver": {
+      "outbound": "Salut {{name}} ! Je viens à « {{event}} » et je cherche une place pour l’aller, au départ de {{city}}.",
+      "outbound_vowel": "Salut {{name}} ! Je viens à « {{event}} » et je cherche une place pour l’aller, au départ d’{{city}}.",
+      "return": "Salut {{name}} ! Je viens à « {{event}} » et je cherche une place pour le retour, vers {{city}}.",
+      "group": "Nous sommes {{size}}.",
+      "ask": "Je t’ai trouvé sur Rido : il te reste de la place ?"
+    },
+    "toPassenger": {
+      "outbound": "Salut {{name}} ! Je vais à « {{event}} » en voiture au départ de {{city}}, et j’ai de la place pour l’aller.",
+      "outbound_vowel": "Salut {{name}} ! Je vais à « {{event}} » en voiture au départ d’{{city}}, et j’ai de la place pour l’aller.",
+      "return": "Salut {{name}} ! Je rentre de « {{event}} » en voiture vers {{city}}, et j’ai de la place pour le retour.",
+      "ask": "Je t’ai vu sur Rido : ça t’intéresse ?"
     }
   }
 }

@@ -7,6 +7,7 @@ import { EventNotFound } from '@/components/event/EventNotFound';
 import { useEventLabel } from '@/components/event/use-event-label';
 import { DriverDashboard } from '@/components/rides/DriverDashboard';
 import { callUrl, whatsappUrl } from '@/lib/contact/contact';
+import { messageToPassenger } from '@/lib/contact/messages';
 import { cancelDriving, changeSeats } from '@/lib/data/commands';
 import { useEventContext, useSingleFlight } from '@/lib/data/hooks';
 import { describeZone } from '@/lib/data/matching';
@@ -71,9 +72,17 @@ export default function MyCarRoute() {
             ? router.back()
             : router.replace({ pathname: '/e/[id]', params: { id: event.id } })
         }
-        onContact={({ passenger }) =>
+        onContact={({ passenger, direction }) =>
           open(
-            whatsappUrl(passenger.phone, t('myCar.whatsappMessage', { name: passenger.firstName }))
+            whatsappUrl(
+              passenger.phone,
+              messageToPassenger(t, {
+                name: passenger.firstName,
+                event: event.title,
+                direction,
+                city: describeZone(me.zone, language).city,
+              })
+            )
           )
         }
         onCallPassenger={({ passenger }) => open(callUrl(passenger.phone))}

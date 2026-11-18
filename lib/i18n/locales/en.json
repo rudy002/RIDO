@@ -231,7 +231,6 @@
     "people_other": "{{count}} people",
     "contact": "Contact",
     "cancel": "I can’t drive anymore",
-    "whatsappMessage": "Hi {{name}}, I’m driving through Rido and have a seat in my car.",
     "cancelConfirm": {
       "title": "Stop driving?",
       "message": "Your car will be removed from the carpool. Passengers who had a seat with you will look again.",
@@ -567,6 +566,21 @@
         }
       },
       "action": "Erase my account on this device"
+    }
+  },
+  "contactMessage": {
+    "toDriver": {
+      "outbound": "Hi {{name}}! I’m going to “{{event}}” and I’m looking for a seat on the way there, from {{city}}.",
+      "outbound_vowel": "Hi {{name}}! I’m going to “{{event}}” and I’m looking for a seat on the way there, from {{city}}.",
+      "return": "Hi {{name}}! I’m going to “{{event}}” and I’m looking for a seat on the way back, to {{city}}.",
+      "group": "There are {{size}} of us.",
+      "ask": "I found you on Rido: do you still have room?"
+    },
+    "toPassenger": {
+      "outbound": "Hi {{name}}! I’m driving to “{{event}}” from {{city}} and I have a free seat on the way there.",
+      "outbound_vowel": "Hi {{name}}! I’m driving to “{{event}}” from {{city}} and I have a free seat on the way there.",
+      "return": "Hi {{name}}! I’m driving back from “{{event}}” to {{city}} and I have a free seat on the way back.",
+      "ask": "I saw you on Rido: interested?"
     }
   }
 }

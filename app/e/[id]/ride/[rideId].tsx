@@ -5,7 +5,9 @@ import { Linking } from 'react-native';
 import { EventNotFound } from '@/components/event/EventNotFound';
 import { RideDetails } from '@/components/rides/RideDetails';
 import { callUrl, whatsappUrl } from '@/lib/contact/contact';
+import { messageToDriver } from '@/lib/contact/messages';
 import { useEventContext } from '@/lib/data/hooks';
+import { describeZone } from '@/lib/data/matching';
 import { offerView, otherLegOf } from '@/lib/data/selectors';
 import { formatTime } from '@/lib/i18n/format';
 
@@ -14,7 +16,7 @@ export default function RideDetailsRoute() {
   const { id, rideId } = useLocalSearchParams<{ id: string; rideId: string }>();
   const router = useRouter();
   const { t } = useTranslation();
-  const { data, event, language, loading } = useEventContext(id);
+  const { data, event, me, language, loading } = useEventContext(id);
   const leg = data.driverLegs.find((d) => d.id === rideId && d.eventId === id);
   const offer = leg ? offerView(data, leg, language) : undefined;
   const other = leg ? otherLegOf(data, leg) : undefined;
@@ -45,7 +47,16 @@ export default function RideDetailsRoute() {
             open(
               whatsappUrl(
                 offer.driver.phone,
-                t('rideDetails.whatsappMessage', { name: offer.driver.firstName })
+                // Inscrit : l'événement, le sens et sa ville ; sinon, un message simple.
+                me && event
+                  ? messageToDriver(t, {
+                      name: offer.driver.firstName,
+                      event: event.title,
+                      direction: offer.direction,
+                      city: describeZone(me.zone, language).city,
+                      partySize: me.partySize,
+                    })
+                  : t('rideDetails.whatsappMessage', { name: offer.driver.firstName })
               )
             )
           }
