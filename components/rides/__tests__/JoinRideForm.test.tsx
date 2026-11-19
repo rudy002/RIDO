@@ -86,11 +86,13 @@ describe('JoinRideForm', () => {
     expect(screen.queryByText('Combien êtes-vous ?')).toBeNull();
     await fireEvent.press(screen.getByRole('radio', { name: 'Je cherche une place' }));
     expect(screen.getByText('Combien êtes-vous ?')).toBeOnTheScreen();
+    // Une seule étape pour le passager : pas d'« Étape 1 sur 2 ».
+    expect(screen.queryByText('Étape 1 sur 2')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Une personne de plus' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Une personne de plus' }));
     await fillIdentity('0521234567');
-    await fireEvent.press(screen.getByRole('button', { name: 'Continuer' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Valider mon inscription' }));
 
     expect(onSubmit).toHaveBeenCalledWith(
       expect.objectContaining({ role: 'passenger', partySize: 3 })
@@ -122,7 +124,7 @@ describe('JoinRideForm', () => {
     expect(screen.getByLabelText('D’où pars-tu ?')).toHaveDisplayValue('Florentin, Tel-Aviv');
     expect(screen.getByLabelText('Téléphone')).toHaveDisplayValue('0521230987');
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Continuer' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Valider mon inscription' }));
     expect(onSubmit).toHaveBeenCalledWith({
       role: 'passenger',
       directions: ['return'],
@@ -158,7 +160,7 @@ describe('JoinRideForm', () => {
     await fillIdentity('+33 6 12 34 56 78');
 
     expect(screen.getByRole('button', { name: 'Indicatif : France +33' })).toBeOnTheScreen();
-    await fireEvent.press(screen.getByRole('button', { name: 'Continuer' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Valider mon inscription' }));
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ phone: '+33612345678' }));
   });
 
@@ -193,7 +195,7 @@ describe('JoinRideForm', () => {
     await fireEvent.press(screen.getByRole('checkbox', { name: 'Retour · vers 01h' }));
     await fillIdentity('0521234567');
 
-    expect(screen.getByRole('button', { name: 'Continuer' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Valider mon inscription' })).toBeDisabled();
   });
 
   it('propose les quartiers avec leur ville', async () => {

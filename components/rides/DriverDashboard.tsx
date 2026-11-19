@@ -147,6 +147,7 @@ export function DriverDashboard({
               onPress={() => update(releaseSeat)}
             />
           </View>
+          <AppText color="textMuted">{t('myCar.manualHint')}</AppText>
         </Card>
       ) : null}
 

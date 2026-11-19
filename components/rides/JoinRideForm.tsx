@@ -9,6 +9,7 @@ import { FieldLabel } from '@/components/ui/FieldLabel';
 import { PhoneField } from '@/components/ui/PhoneField';
 import { RadioCard } from '@/components/ui/RadioCard';
 import { Screen } from '@/components/ui/Screen';
+import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { StepHeader } from '@/components/ui/StepHeader';
 import { Stepper } from '@/components/ui/Stepper';
 import { TextField } from '@/components/ui/TextField';
@@ -117,12 +118,17 @@ export function JoinRideForm({
     <Screen
       footer={
         <Button
-          label={t('join.continue')}
+          // Le passager n'a qu'une étape : ce bouton termine son inscription.
+          label={role === 'passenger' ? t('join.submitPassenger') : t('join.continue')}
           disabled={!draft.success}
           onPress={() => draft.success && onSubmit(draft.data)}
         />
       }>
-      <StepHeader current={1} total={2} onBack={onBack} />
+      {role === 'passenger' ? (
+        <ScreenHeader action="back" onAction={onBack} title="" />
+      ) : (
+        <StepHeader current={1} total={2} onBack={onBack} />
+      )}
 
       <AppText variant="title" accessibilityRole="header">
         {t('join.title')}

@@ -101,6 +101,7 @@
       "countryLabel": "Indicatif"
     },
     "continue": "Continuer",
+    "submitPassenger": "Valider mon inscription",
     "partySize": {
       "label": "Combien êtes-vous ?",
       "hint": "Toi compris",
@@ -174,7 +175,7 @@
       "returnWindow": "Repart entre {{from}} et {{to}}",
       "returnAround": "Repart vers {{time}}"
     },
-    "note": "Contacte {{name}} pour réserver ta place et lui donner ton adresse exacte. Ses places seront mises à jour.",
+    "note": "Contacte {{name}} pour vous mettre d’accord et lui donner ton adresse exacte. Ensuite, dans la liste des conducteurs, touche « J’ai trouvé ma place » et choisis {{name}} : ta place est réservée dans sa voiture.",
     "call": "Appeler {{name}}",
     "whatsapp": "Écrire sur WhatsApp",
     "whatsappMessage": "Bonjour {{name}}, je t’écris via Rido pour une place dans ta voiture."
@@ -227,6 +228,7 @@
     },
     "take": "Une place prise",
     "release": "Libérer une place",
+    "manualHint": "Pour une place prise par quelqu’un qui n’est pas sur Rido (ami, famille). Les passagers de Rido réservent eux-mêmes.",
     "requests": {
       "outbound": "Ils cherchent depuis {{zone}}",
       "return": "Ils rentrent vers {{zone}}",

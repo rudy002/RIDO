@@ -99,6 +99,7 @@
       "countryLabel": "Code"
     },
     "continue": "Continue",
+    "submitPassenger": "Confirm my registration",
     "partySize": {
       "label": "How many of you?",
       "hint": "Including you",
@@ -170,7 +171,7 @@
       "returnWindow": "Heads back between {{from}} and {{to}}",
       "returnAround": "Heads back around {{time}}"
     },
-    "note": "Contact {{name}} to book your seat and share your exact address. Seats will be updated.",
+    "note": "Contact {{name}} to agree on the details and share your exact address. Then, in the list of drivers, tap “I found a seat” and choose {{name}}: your seat is booked in their car.",
     "call": "Call {{name}}",
     "whatsapp": "Message on WhatsApp",
     "whatsappMessage": "Hi {{name}}, I’m reaching out through Rido about a seat in your car."
@@ -223,6 +224,7 @@
     },
     "take": "A seat is taken",
     "release": "Free up a seat",
+    "manualHint": "For a seat taken by someone who isn’t on Rido (friend, family). Rido passengers book their own seat.",
     "requests": {
       "outbound": "Looking for a ride from {{zone}}",
       "return": "Riding back to {{zone}}",

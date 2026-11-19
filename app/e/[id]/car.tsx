@@ -52,13 +52,14 @@ export default function CarRoute() {
       <CarForm
         directions={directionsOf(event, me)}
         defaults={{
-          // Ce qui est déjà publié, sinon une demi-heure à partir du créneau conseillé.
+          // Ce qui est déjà publié, sinon une demi-heure : avant le début (aller), à partir de la
+          // fin de l'événement (retour).
           outbound: published.outbound
             ? windowOf(published.outbound.departure)
             : windowOf({ from: summary.outboundWindow.from }),
           return: published.return
             ? windowOf(published.return.departure)
-            : { from: addMinutes(summary.returnAround, -WINDOW_MINUTES), to: summary.returnAround },
+            : windowOf({ from: summary.returnAround }),
         }}
         initialSeats={anyLeg?.totalSeats ?? data.profile?.car.seats}
         minSeats={Math.max(

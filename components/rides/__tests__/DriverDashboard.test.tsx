@@ -87,6 +87,9 @@ describe('DriverDashboard', () => {
 
   it('note une place prise puis la libère', async () => {
     await renderDashboard();
+    expect(
+      screen.getByText(/^Pour une place prise par quelqu’un qui n’est pas sur Rido/)
+    ).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Une place prise' }));
     expect(screen.getByText('Complet')).toBeOnTheScreen();
