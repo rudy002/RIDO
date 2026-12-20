@@ -29,7 +29,25 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+
+# Clés et identifiants (EAS, stores, Firebase)
+*.keystore
+credentials.json
+*service-account*.json
+GoogleService-Info.plist
+
+# Dossiers générés (Expo prebuild, tests, Supabase)
+/ios
+/android
+coverage/
+supabase/.temp/
+supabase/.branches/
+
+# Réglages personnels de Claude Code
+.claude/settings.local.json
 
 # typescript
 *.tsbuildinfo
